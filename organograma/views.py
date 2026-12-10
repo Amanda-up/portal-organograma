@@ -1,5 +1,4 @@
 from django.shortcuts import render
-from django.db.models import Prefetch
 
 from .models import Posto, Colaborador
 
@@ -17,80 +16,47 @@ def inicio(request):
         Colaborador.objects.filter(
             numemp=1,
             tipcol__in=[1, 2]
-        ).select_related("posto").order_by("nome")
+        ).order_by("nome")
     )
 
-    # Cria um nó para cada posto.
+    # Cria um nó para cada posto, já no formato usado pela tela.
     nos = {}
 
     for posto in postos:
         nos[posto.id] = {
-            "posto": posto,
+            "id": posto.id,
+            "nome": posto.descricao or posto.postra,
+            "detalhe": posto.descricao_completa,
+            "codigo": posto.postra,
+            "nivel": posto.idepos,
+            "superior": None,
             "filhos": [],
-            "colaboradores": [],
-            "search_text": "",
+            "pessoas": [],
         }
 
-    # Associa os colaboradores aos respectivos postos.
+    # Associa os colaboradores (já ordenados por nome) aos respectivos postos.
     for colaborador in colaboradores:
         if colaborador.posto_id in nos:
-            nos[colaborador.posto_id]["colaboradores"].append(
-                colaborador
-            )
+            nos[colaborador.posto_id]["pessoas"].append({
+                "nome": colaborador.nome,
+                "matricula": colaborador.numcad,
+                "vinculo": colaborador.tipo_vinculo,
+                "foto": colaborador.foto_url,
+            })
 
-    # Monta os relacionamentos entre os postos.
+    # Monta os relacionamentos entre os postos. Como a lista vem ordenada
+    # por pospos, os filhos de cada posto também ficam nessa ordem.
     raizes = []
 
     for posto in postos:
-        no = nos[posto.id]
-
         if posto.superior_id and posto.superior_id in nos:
-            nos[posto.superior_id]["filhos"].append(no)
+            nos[posto.id]["superior"] = posto.superior_id
+            nos[posto.superior_id]["filhos"].append(posto.id)
         else:
-            raizes.append(no)
-
-    # Ordena os colaboradores e os postos filhos.
-    def ordenar(no):
-        no["filhos"].sort(
-            key=lambda filho: filho["posto"].pospos
-        )
-
-        for filho in no["filhos"]:
-            ordenar(filho)
-
-    for raiz in raizes:
-        ordenar(raiz)
-
-    # Texto agregado para permitir pesquisa na árvore inteira.
-    def preparar_busca(no):
-        partes = [
-            no["posto"].pospos,
-            no["posto"].postra,
-            no["posto"].descricao,
-            no["posto"].descricao_completa,
-        ]
-
-        for colaborador in no["colaboradores"]:
-            partes.extend([
-                colaborador.nome,
-                str(colaborador.numcad),
-                colaborador.tipo_vinculo,
-            ])
-
-        for filho in no["filhos"]:
-            partes.append(preparar_busca(filho))
-
-        no["search_text"] = " ".join(
-            str(parte) for parte in partes if parte
-        ).lower()
-
-        return no["search_text"]
-
-    for raiz in raizes:
-        preparar_busca(raiz)
+            raizes.append(posto.id)
 
     contexto = {
-        "raizes": raizes,
+        "arvore": {"raizes": raizes, "postos": nos},
         "total_postos": len(postos),
         "total_colaboradores": len(colaboradores),
         "total_fotos": sum(1 for c in colaboradores if c.foto),
