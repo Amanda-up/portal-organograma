@@ -3,571 +3,1256 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Organograma Institucional | AEBMG</title>
+    <title>Organograma Institucional | Hospital Evangélico</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
+        /* Cores e fonte do Manual de Marca do Hospital Evangélico. */
         :root {
-            --primary: #123b63;
-            --primary-light: #eaf1f8;
-            --accent: #3976a8;
-            --background: #f3f6fa;
-            --border: #dce5ee;
-            --text: #26384a;
-            --muted: #75869a;
-            --white: #fff;
-            --shadow: 0 3px 14px rgba(24, 54, 82, .06);
+            --azul: #004876;
+            --amarelo: #ffa400;
+            --azul-escuro: #00324f;
+            --azul-suave: #e6eef4;
+            --azul-claro: #f3f7fa;
+            --amarelo-suave: #fff3da;
+            --texto: #1d3344;
+            --texto-suave: #5e7384;
+            --borda: #d9e3ea;
+            --branco: #fff;
+            --sombra: 0 2px 10px rgba(0, 72, 118, .07);
+            --sombra-forte: 0 12px 28px rgba(0, 72, 118, .16);
+            --fonte: "Rubik", "Segoe UI", Arial, sans-serif;
         }
 
         * { box-sizing: border-box; }
 
         body {
             margin: 0;
-            background: var(--background);
-            color: var(--text);
-            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--azul-claro);
+            color: var(--texto);
+            font-family: var(--fonte);
+            font-weight: 400;
+            line-height: 1.45;
         }
 
-        header {
-            background: linear-gradient(120deg, #102f50, #1b527f);
-            color: white;
-            padding: 30px 5%;
-            box-shadow: 0 3px 12px rgba(0,0,0,.12);
+        a { color: inherit; text-decoration: none; }
+        button { font-family: inherit; }
+        [hidden] { display: none !important; }
+
+        :focus-visible {
+            outline: 3px solid var(--amarelo);
+            outline-offset: 2px;
         }
 
-        .header-content {
-            max-width: 1550px;
-            margin: auto;
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+
+        /* ---------- Barra superior ---------- */
+
+        .topbar {
+            background: var(--branco);
+            border-bottom: 1px solid var(--borda);
+        }
+
+        .topbar .container {
             display: flex;
             align-items: center;
-            gap: 17px;
-        }
-
-        .brand-icon {
-            width: 52px;
-            height: 52px;
-            border-radius: 13px;
-            background: rgba(255,255,255,.13);
-            display: grid;
-            place-items: center;
-            font-size: 27px;
-        }
-
-        header h1 {
-            margin: 0 0 6px;
-            font-size: 26px;
-            font-weight: 650;
-            letter-spacing: .2px;
-        }
-
-        header p {
-            margin: 0;
-            color: #d5e3ef;
-            font-size: 14px;
-        }
-
-        main {
-            max-width: 1550px;
-            margin: 30px auto;
-            padding: 0 25px;
-        }
-
-        .section-heading {
-            margin-bottom: 17px;
-        }
-
-        .section-heading h2 {
-            margin: 0 0 5px;
-            font-size: 20px;
-            color: var(--primary);
-        }
-
-        .section-heading p {
-            margin: 0;
-            color: var(--muted);
-            font-size: 13px;
-        }
-
-        .dashboard {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 17px;
-            margin-bottom: 24px;
-        }
-
-        .metric {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            padding: 21px;
-            background: var(--white);
-            border: 1px solid var(--border);
-            border-radius: 13px;
-            box-shadow: var(--shadow);
-        }
-
-        .metric-icon {
-            width: 49px;
-            height: 49px;
-            border-radius: 12px;
-            background: var(--primary-light);
-            display: grid;
-            place-items: center;
-            color: var(--primary);
-            font-size: 23px;
-            flex-shrink: 0;
-        }
-
-        .metric strong {
-            display: block;
-            color: var(--primary);
-            font-size: 27px;
-            line-height: 1.2;
-        }
-
-        .metric span {
-            color: var(--muted);
-            font-size: 12px;
-        }
-
-        .search-panel, .tree-panel {
-            background: var(--white);
-            border: 1px solid var(--border);
-            border-radius: 13px;
-            box-shadow: var(--shadow);
-        }
-
-        .search-panel {
-            padding: 22px;
-            margin-bottom: 23px;
-        }
-
-        .search-panel label {
-            display: block;
-            font-size: 14px;
-            font-weight: 650;
-            margin-bottom: 11px;
-            color: var(--primary);
-        }
-
-        .search-row {
-            display: flex;
-            gap: 10px;
-        }
-
-        .search-row input {
-            flex: 1;
-            min-width: 0;
-            padding: 14px 16px;
-            border: 1px solid var(--border);
-            border-radius: 9px;
-            outline: none;
-            font-size: 14px;
-            background: #fbfcfe;
-        }
-
-        .search-row input:focus {
-            border-color: var(--accent);
-            box-shadow: 0 0 0 3px rgba(57,118,168,.12);
-        }
-
-        .search-row button {
-            border: 0;
-            border-radius: 9px;
-            padding: 0 23px;
-            background: var(--primary);
-            color: white;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background .2s;
-        }
-
-        .search-row button:hover {
-            background: #245b88;
-        }
-
-        .search-hint {
-            margin-top: 9px;
-            font-size: 12px;
-            color: var(--muted);
-        }
-
-        .tree-panel {
-            padding: 25px;
-            overflow: hidden;
-        }
-
-        .tree-title {
-            display: flex;
             justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 22px;
-            padding-bottom: 17px;
-            border-bottom: 1px solid var(--border);
+            gap: 20px;
+            padding-top: 16px;
+            padding-bottom: 16px;
         }
 
-        .tree-title h2 {
-            margin: 0;
-            font-size: 19px;
-            color: var(--primary);
+        .marca {
+            display: flex;
+            align-items: flex-end;
+            gap: 4px;
+            color: var(--azul);
         }
 
-        .tree-title span {
-            font-size: 12px;
-            color: var(--muted);
+        .marca svg {
+            height: 58px;
+            width: auto;
+            flex-shrink: 0;
         }
 
-        #organograma-tree {
-            overflow-x: auto;
-            padding: 4px 2px 15px;
+        .marca-texto {
+            padding-bottom: 3px;
         }
 
-        .posto-node {
-            margin: 13px 0 13px 15px;
-            padding-left: 19px;
-            border-left: 2px solid #d7e4ef;
+        .marca-nome {
+            display: block;
+            font-size: 22px;
+            font-weight: 700;
+            line-height: 1.05;
+            letter-spacing: -.2px;
+            white-space: nowrap;
+        }
+
+        .marca-cidade {
+            display: block;
+            margin-top: 3px;
+            font-size: 10.5px;
+            letter-spacing: .58em;
+            white-space: nowrap;
+        }
+
+        .topbar-info {
+            text-align: right;
+            font-size: 13px;
+            color: var(--texto-suave);
+        }
+
+        .topbar-info strong {
+            display: block;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--azul);
+        }
+
+        /* ---------- Faixa de abertura ---------- */
+
+        .abertura {
             position: relative;
+            overflow: hidden;
+            background: var(--azul);
+            color: var(--branco);
         }
 
-        .posto-node::before {
-            content: "";
+        .abertura .container {
+            position: relative;
+            z-index: 1;
+            padding-top: 44px;
+            padding-bottom: 48px;
+        }
+
+        .forma {
             position: absolute;
-            left: -2px;
-            top: 27px;
-            width: 19px;
-            border-top: 2px solid #d7e4ef;
+            pointer-events: none;
         }
 
-        #organograma-tree > .posto-node {
-            margin-left: 0;
-            padding-left: 0;
-            border-left: 0;
+        .forma-cheia {
+            top: 0;
+            right: 90px;
+            width: 300px;
+            height: 150px;
+            background: var(--amarelo);
+            border-radius: 6px 6px 150px 6px;
         }
 
-        #organograma-tree > .posto-node::before {
-            display: none;
+        .forma-arco {
+            top: 46px;
+            right: 300px;
+            width: 110px;
+            height: 220px;
+            border: 3px solid rgba(255, 255, 255, .5);
+            border-radius: 110px 8px 8px 8px;
         }
 
-        .posto-node > summary {
-            list-style: none;
+        .forma-circulo {
+            right: -70px;
+            bottom: -90px;
+            width: 230px;
+            height: 230px;
+            border-radius: 50%;
+            border: 3px solid var(--amarelo);
+        }
+
+        .abertura h1 {
+            margin: 0 0 8px;
+            max-width: 640px;
+            font-size: 36px;
+            font-weight: 700;
+            line-height: 1.12;
+            letter-spacing: -.4px;
+        }
+
+        .abertura p {
+            margin: 0 0 26px;
+            max-width: 560px;
+            font-size: 16px;
+            font-weight: 300;
+            color: rgba(255, 255, 255, .88);
+        }
+
+        .busca {
+            position: relative;
+            max-width: 640px;
+        }
+
+        .busca svg {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            width: 20px;
+            height: 20px;
+            transform: translateY(-50%);
+            color: var(--azul);
+        }
+
+        .busca input {
+            width: 100%;
+            padding: 17px 46px 17px 50px;
+            border: 0;
+            border-radius: 14px;
+            background: var(--branco);
+            color: var(--texto);
+            font-family: inherit;
+            font-size: 16px;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, .18);
+        }
+
+        .busca input::placeholder { color: #8296a5; }
+        .busca input::-webkit-search-cancel-button { display: none; }
+
+        .busca-limpar {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            width: 32px;
+            height: 32px;
+            transform: translateY(-50%);
+            border: 0;
+            border-radius: 50%;
+            background: var(--azul-suave);
+            color: var(--azul);
+            font-size: 18px;
+            line-height: 1;
             cursor: pointer;
+        }
+
+        .numeros {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 34px;
+            margin: 28px 0 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .numeros li {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 300;
+            color: rgba(255, 255, 255, .88);
+        }
+
+        .numeros strong {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--amarelo);
+        }
+
+        /* ---------- Conteúdo ---------- */
+
+        main.container {
+            padding-top: 26px;
+            padding-bottom: 56px;
+            min-height: 46vh;
+        }
+
+        .trilha {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 4px 6px;
+            margin: 0 0 18px;
+            padding: 0;
+            list-style: none;
+            font-size: 13.5px;
+            color: var(--texto-suave);
+        }
+
+        .trilha li {
             display: flex;
             align-items: center;
+            gap: 6px;
+        }
+
+        .trilha li + li::before {
+            content: "›";
+            color: #9fb2c0;
+        }
+
+        .trilha a {
+            padding: 3px 6px;
+            border-radius: 6px;
+            color: var(--azul);
+            font-weight: 500;
+        }
+
+        .trilha a:hover { background: var(--azul-suave); }
+
+        .trilha [aria-current] {
+            padding: 3px 6px;
+            color: var(--texto);
+            font-weight: 500;
+        }
+
+        /* Painel do posto aberto */
+
+        .painel {
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 22px 40px;
+            padding: 28px 30px;
+            background: var(--branco);
+            border: 1px solid var(--borda);
+            border-left: 6px solid var(--amarelo);
+            border-radius: 6px 18px 46px 6px;
+            box-shadow: var(--sombra);
+        }
+
+        .painel-texto { min-width: 0; flex: 1 1 380px; }
+
+        .etiqueta {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            background: var(--azul-suave);
+            color: var(--azul);
+            font-size: 11.5px;
+            font-weight: 600;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+        }
+
+        .painel h2 {
+            margin: 12px 0 4px;
+            font-size: 28px;
+            font-weight: 700;
+            line-height: 1.15;
+            letter-spacing: -.3px;
+            color: var(--azul);
+            overflow-wrap: anywhere;
+        }
+
+        .painel-detalhe {
+            margin: 0;
+            font-size: 15px;
+            color: var(--texto-suave);
+        }
+
+        .voltar {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            margin-top: 16px;
+            font-size: 13.5px;
+            font-weight: 500;
+            color: var(--azul);
+        }
+
+        .voltar:hover { text-decoration: underline; }
+
+        .painel-numeros {
+            display: flex;
             gap: 12px;
-            min-height: 62px;
-            padding: 13px 16px;
-            border: 1px solid var(--border);
-            border-radius: 11px;
-            background: #fff;
-            transition: border .2s, background .2s, box-shadow .2s;
+            margin: 0;
         }
 
-        .posto-node > summary::-webkit-details-marker {
-            display: none;
+        .painel-numeros div {
+            min-width: 112px;
+            padding: 12px 16px;
+            border-radius: 12px;
+            background: var(--azul-claro);
         }
 
-        .posto-node > summary:hover {
-            border-color: #a9c3da;
-            background: #f8fbfe;
-            box-shadow: 0 3px 10px rgba(20,60,95,.06);
+        .painel-numeros dt {
+            font-size: 12px;
+            color: var(--texto-suave);
         }
 
-        .arrow {
-            width: 27px;
-            height: 27px;
+        .painel-numeros dd {
+            margin: 0;
+            font-size: 26px;
+            font-weight: 600;
+            line-height: 1.15;
+            color: var(--azul);
+        }
+
+        /* Seções */
+
+        .secao { margin-top: 34px; }
+
+        .secao-titulo {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            margin: 0 0 14px;
+        }
+
+        .secao-titulo h3 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--azul);
+        }
+
+        .secao-titulo span {
+            font-size: 13px;
+            color: var(--texto-suave);
+        }
+
+        .vazio {
+            margin: 0;
+            padding: 18px 20px;
+            border: 1px dashed #c3d2dd;
+            border-radius: 12px;
+            font-size: 14px;
+            color: var(--texto-suave);
+        }
+
+        /* Cartões de pessoas */
+
+        .pessoas {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 12px;
+        }
+
+        .pessoa {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 0;
+            padding: 12px 14px;
+            background: var(--branco);
+            border: 1px solid var(--borda);
+            border-radius: 14px;
+        }
+
+        .pessoa.destaque {
+            border-color: var(--amarelo);
+            box-shadow: 0 0 0 3px var(--amarelo-suave);
+        }
+
+        .foto {
             display: grid;
             place-items: center;
-            border-radius: 7px;
-            background: var(--primary-light);
-            color: var(--primary);
             flex-shrink: 0;
-            font-size: 12px;
-            transition: transform .2s;
+            width: 58px;
+            height: 66px;
+            overflow: hidden;
+            border-radius: 29px 8px 8px 8px;
+            background: var(--azul-suave);
+            color: var(--azul);
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: .02em;
         }
 
-        details[open] > summary .arrow {
-            transform: rotate(90deg);
-        }
-
-        .posto-info {
-            flex: 1;
-            min-width: 0;
-        }
-
-        .posto-info strong {
-            display: block;
-            font-size: 14px;
-            font-weight: 650;
-            color: #253d55;
-        }
-
-        .posto-info small {
-            display: block;
-            color: var(--muted);
-            margin-top: 4px;
-            font-size: 11px;
-        }
-
-        .posto-count {
-            white-space: nowrap;
-            color: #6d8094;
-            font-size: 11px;
-            background: #f1f5f9;
-            border-radius: 20px;
-            padding: 6px 10px;
-        }
-
-        .employees {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-            gap: 12px;
-            padding: 15px 0 8px 5px;
-        }
-
-        .employee-card {
-            display: flex;
-            align-items: center;
-            gap: 13px;
-            min-width: 0;
-            padding: 13px;
-            border: 1px solid var(--border);
-            border-radius: 11px;
-            background: white;
-            transition: transform .2s, box-shadow .2s;
-        }
-
-        .employee-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(20,60,95,.08);
-        }
-
-        .employee-photo, .photo-placeholder {
-            width: 61px;
-            height: 68px;
-            flex-shrink: 0;
-            border-radius: 9px;
+        .foto img {
+            width: 100%;
+            height: 100%;
             object-fit: cover;
-            background: #eaf0f5;
         }
 
-        .photo-placeholder {
+        .pessoa-texto { min-width: 0; }
+
+        .pessoa-nome {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 1.3;
+            color: var(--texto);
+            overflow-wrap: anywhere;
+        }
+
+        .pessoa-dados {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 4px 8px;
+            margin-top: 5px;
+            font-size: 12.5px;
+            color: var(--texto-suave);
+        }
+
+        .vinculo {
+            padding: 1px 8px;
+            border-radius: 20px;
+            background: var(--azul-suave);
+            color: var(--azul);
+            font-size: 11.5px;
+            font-weight: 500;
+        }
+
+        .vinculo.terceiro {
+            background: var(--amarelo-suave);
+            color: #7a4d00;
+        }
+
+        .mais {
+            display: block;
+            margin: 16px auto 0;
+            padding: 11px 22px;
+            border: 1.5px solid var(--azul);
+            border-radius: 30px;
+            background: transparent;
+            color: var(--azul);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .mais:hover {
+            background: var(--azul);
+            color: var(--branco);
+        }
+
+        /* Cartões de postos */
+
+        .postos {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 16px;
+        }
+
+        .posto {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            padding: 20px 20px 16px;
+            background: var(--branco);
+            border: 1px solid var(--borda);
+            border-radius: 6px 16px 34px 6px;
+            box-shadow: var(--sombra);
+            transition: transform .18s, box-shadow .18s, border-color .18s;
+        }
+
+        .posto:hover {
+            transform: translateY(-3px);
+            border-color: var(--azul);
+            box-shadow: var(--sombra-forte);
+        }
+
+        .posto-nome {
+            margin: 10px 0 3px;
+            font-size: 16.5px;
+            font-weight: 600;
+            line-height: 1.25;
+            color: var(--azul);
+            overflow-wrap: anywhere;
+        }
+
+        .posto-detalhe {
+            margin: 0;
+            font-size: 13px;
+            color: var(--texto-suave);
+            overflow-wrap: anywhere;
+        }
+
+        .posto-caminho {
+            margin: 6px 0 0;
+            font-size: 12px;
+            color: #7d91a0;
+            overflow-wrap: anywhere;
+        }
+
+        .posto-rodape {
             display: flex;
             align-items: center;
-            justify-content: center;
-            color: #8295a8;
-            font-size: 25px;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: auto;
+            padding-top: 16px;
         }
 
-        .employee-info {
-            min-width: 0;
+        .posto-contagem {
+            font-size: 12.5px;
+            line-height: 1.5;
+            color: var(--texto-suave);
         }
 
-        .employee-info strong {
+        .posto-contagem b {
+            font-weight: 600;
+            color: var(--texto);
+        }
+
+        .rostos {
+            display: flex;
+            margin: 14px 0 0;
+            padding-left: 8px;
+        }
+
+        .rostos .foto {
+            width: 34px;
+            height: 34px;
+            margin-left: -8px;
+            border: 2px solid var(--branco);
+            border-radius: 50%;
+            font-size: 11.5px;
+        }
+
+        .rostos .foto.resto {
+            background: var(--azul);
+            color: var(--branco);
+            font-weight: 500;
+        }
+
+        .seta {
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: var(--amarelo);
+            color: var(--azul-escuro);
+            transition: transform .18s;
+        }
+
+        .seta svg { width: 16px; height: 16px; }
+        .posto:hover .seta { transform: translateX(3px); }
+
+        /* Resultado da pesquisa: pessoa com link para o posto */
+
+        a.pessoa { transition: border-color .18s, box-shadow .18s; }
+
+        a.pessoa:hover {
+            border-color: var(--azul);
+            box-shadow: var(--sombra);
+        }
+
+        .pessoa-posto {
             display: block;
-            font-size: 12px;
-            line-height: 1.4;
+            margin-top: 4px;
+            font-size: 12.5px;
+            font-weight: 500;
+            color: var(--azul);
             overflow-wrap: anywhere;
-            color: #263d53;
         }
 
-        .employee-info small {
-            display: block;
-            color: var(--muted);
-            font-size: 11px;
-            margin-top: 5px;
-        }
-
-        .empty-search {
-            display: none;
-            padding: 35px 15px;
-            text-align: center;
-            color: var(--muted);
-            font-size: 14px;
-        }
+        /* ---------- Rodapé ---------- */
 
         footer {
-            margin-top: 35px;
-            padding: 25px 15px;
-            background: #102f50;
-            color: #dce7f1;
-            text-align: center;
-            font-size: 12px;
-            line-height: 1.8;
+            padding: 24px 0;
+            background: var(--azul-escuro);
+            color: rgba(255, 255, 255, .8);
+            font-size: 12.5px;
+            font-weight: 300;
+            line-height: 1.7;
+        }
+
+        footer .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 8px 30px;
         }
 
         footer strong {
-            color: white;
-            font-weight: 650;
+            font-weight: 500;
+            color: var(--branco);
         }
 
-        @media (max-width: 700px) {
-            header { padding: 23px 20px; }
-            header h1 { font-size: 21px; }
-            main { padding: 0 13px; margin: 20px auto; }
-            .dashboard { grid-template-columns: 1fr; gap: 10px; }
-            .metric { padding: 15px; }
-            .search-panel { padding: 16px; }
-            .search-row { flex-direction: column; }
-            .search-row button { padding: 13px; }
-            .tree-panel { padding: 15px 11px; }
-            .tree-title { align-items: flex-start; flex-direction: column; }
-            .posto-node { margin-left: 5px; padding-left: 12px; }
-            .posto-node > summary { padding: 11px 9px; gap: 8px; }
-            .posto-count { display: none; }
-            .employees { grid-template-columns: 1fr; }
+        @media (max-width: 760px) {
+            .container { padding: 0 16px; }
+            .topbar-info { display: none; }
+            .marca svg { height: 46px; }
+            .marca-nome { font-size: 18px; }
+            .marca-cidade { font-size: 9px; }
+            .abertura .container { padding-top: 30px; padding-bottom: 34px; }
+            .abertura h1 { font-size: 27px; }
+            .abertura p { font-size: 15px; }
+            .forma-cheia { top: auto; bottom: 0; right: 0; width: 120px; height: 84px; border-radius: 84px 0 0 0; }
+            .forma-arco, .forma-circulo { display: none; }
+            .secao-titulo { flex-wrap: wrap; gap: 2px 10px; }
+            .numeros { gap: 6px 22px; }
+            .numeros strong { font-size: 20px; }
+            .painel { padding: 22px 18px; border-radius: 6px 14px 30px 6px; }
+            .painel h2 { font-size: 22px; }
+            .painel-numeros { width: 100%; }
+            .painel-numeros div { flex: 1; min-width: 0; padding: 10px 12px; }
+            .painel-numeros dd { font-size: 21px; }
+            .pessoas, .postos { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 
 <body>
 
-<header>
-    <div class="header-content">
-        <div class="brand-icon">⌘</div>
-        <div>
-            <h1>Organograma Institucional</h1>
-            <p>Hospital Evangélico · AEBMG</p>
+<header class="topbar">
+    <div class="container">
+        <a class="marca" href="#/" aria-label="Hospital Evangélico Belo Horizonte, início do organograma">
+            <svg viewBox="431 391 215 284" aria-hidden="true">
+                <path fill="#004876" d="M508.54 667.31c0 3.35 2.91 6.02 6.3 5.71 34.02-3.13 60.64-31.32 60.64-65.63v-60.14c0-3.16-2.6-5.72-5.81-5.72h-55.32c-3.21 0-5.81 2.56-5.81 5.72z"/>
+                <path fill="#ffa400" d="M508.5 472.59v55.01c0 3.19 2.63 5.78 5.86 5.78h67.56c34.09 0 61.73-27.22 61.73-60.79 0-3.19-2.63-5.77-5.86-5.77H514.36c-3.24 0-5.86 2.58-5.86 5.77"/>
+                <path fill="#004876" d="M514.25 392.89c-3.21 0-5.81 2.57-5.81 5.73v54.62c0 3.17 2.6 5.73 5.81 5.73h55.47c3.21 0 5.81-2.56 5.81-5.73 0-33.33-27.43-60.35-61.28-60.35"/>
+                <path fill="#004876" d="M433.59 527.61c0 3.18 2.54 5.77 5.68 5.77h54.2c3.13 0 5.68-2.59 5.68-5.77v-55.04c0-3.18-2.55-5.76-5.68-5.76-33.07 0-59.88 27.22-59.88 60.8"/>
+            </svg>
+            <span class="marca-texto">
+                <span class="marca-nome">Hospital Evangélico</span>
+                <span class="marca-cidade">Belo Horizonte</span>
+            </span>
+        </a>
+
+        <div class="topbar-info">
+            <strong>Organograma Institucional</strong>
+            AEBMG
         </div>
     </div>
 </header>
 
-<main>
+<section class="abertura">
+    <span class="forma forma-cheia"></span>
+    <span class="forma forma-arco"></span>
+    <span class="forma forma-circulo"></span>
 
-    <div class="section-heading">
-        <h2>Visão geral</h2>
-        <p>Consulte a estrutura organizacional e os colaboradores da instituição.</p>
-    </div>
+    <div class="container">
+        <h1>Organograma Institucional</h1>
+        <p>Navegue pela estrutura do hospital, área por área, ou encontre uma pessoa pelo nome.</p>
 
-    <section class="dashboard">
-        <div class="metric">
-            <div class="metric-icon">▦</div>
-            <div>
-                <strong>{{ total_postos }}</strong>
-                <span>Postos organizacionais</span>
-            </div>
-        </div>
-
-        <div class="metric">
-            <div class="metric-icon">♙</div>
-            <div>
-                <strong>{{ total_colaboradores }}</strong>
-                <span>Colaboradores vinculados</span>
-            </div>
-        </div>
-
-        <div class="metric">
-            <div class="metric-icon">▧</div>
-            <div>
-                <strong>{{ total_fotos }}</strong>
-                <span>Fotografias disponíveis</span>
-            </div>
-        </div>
-    </section>
-
-    <section class="search-panel">
-        <label for="search">Pesquisar na estrutura organizacional</label>
-
-        <div class="search-row">
+        <div class="busca">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"/>
+                <path d="m20 20-3.6-3.6"/>
+            </svg>
             <input
                 type="search"
-                id="search"
-                placeholder="Digite o nome, matrícula ou cargo..."
+                id="busca"
+                placeholder="Pesquisar por nome, matrícula ou cargo"
+                aria-label="Pesquisar por nome, matrícula ou cargo"
                 autocomplete="off"
             >
-            <button type="button" id="clear-search">Limpar pesquisa</button>
+            <button type="button" class="busca-limpar" id="busca-limpar" aria-label="Limpar pesquisa" hidden>×</button>
         </div>
 
-        <div class="search-hint">
-            A pesquisa localiza colaboradores e cargos em todos os níveis da hierarquia.
-        </div>
-    </section>
+        <ul class="numeros">
+            <li><strong>{{ total_postos }}</strong> postos organizacionais</li>
+            <li><strong>{{ total_colaboradores }}</strong> colaboradores vinculados</li>
+            <li><strong>{{ total_fotos }}</strong> fotografias disponíveis</li>
+        </ul>
+    </div>
+</section>
 
-    <section class="tree-panel">
-        <div class="tree-title">
-            <h2>Estrutura hierárquica</h2>
-            <span>Selecione um cargo para expandir ou recolher sua estrutura.</span>
-        </div>
+<main class="container">
+    <nav aria-label="Caminho na estrutura">
+        <ol class="trilha" id="trilha"></ol>
+    </nav>
 
-        <div id="organograma-tree">
-            {% for node in raizes %}
-                {% include "organograma/_posto.html" with node=node %}
-            {% empty %}
-                <p>Nenhum posto encontrado.</p>
-            {% endfor %}
-        </div>
-
-        <div class="empty-search" id="empty-search">
-            Nenhum resultado encontrado para essa pesquisa.
-        </div>
-    </section>
-
+    <div id="conteudo" aria-live="polite">
+        <noscript>
+            <p class="vazio">Ative o JavaScript do navegador para visualizar o organograma.</p>
+        </noscript>
+    </div>
 </main>
 
 <footer>
-    Desenvolvido por <strong>Amanda Rafaela de Oliveira</strong><br>
-    Setor de Tecnologia da Informação
+    <div class="container">
+        <span>Hospital Evangélico · AEBMG</span>
+        <span>Desenvolvido por <strong>Amanda Rafaela de Oliveira</strong> · Setor de Tecnologia da Informação</span>
+    </div>
 </footer>
 
-<script>
-    const searchInput = document.getElementById("search");
-    const clearButton = document.getElementById("clear-search");
-    const emptyMessage = document.getElementById("empty-search");
+{{ arvore|json_script:"organograma-dados" }}
 
-    const nodes = Array.from(document.querySelectorAll(".posto-node"));
-    const employeeCards = Array.from(document.querySelectorAll(".employee-card"));
+<script>
+(function () {
+    const dados = JSON.parse(document.getElementById("organograma-dados").textContent);
+    const postos = dados.postos;
+    const raizes = dados.raizes;
+
+    const trilha = document.getElementById("trilha");
+    const conteudo = document.getElementById("conteudo");
+    const campoBusca = document.getElementById("busca");
+    const botaoLimpar = document.getElementById("busca-limpar");
+
+    const PESSOAS_POR_VEZ = 24;
+    const LIMITE_RESULTADOS = 60;
+
+    /* ---------- Utilitários ---------- */
+
+    function el(tag, classe, texto) {
+        const no = document.createElement(tag);
+        if (classe) no.className = classe;
+        if (texto !== undefined && texto !== null) no.textContent = texto;
+        return no;
+    }
 
     function normalizar(texto) {
-        return (texto || "")
+        return String(texto || "")
             .normalize("NFD")
             .replace(/[\u0300-\u036f]/g, "")
             .toLowerCase()
             .trim();
     }
 
-    function pesquisar() {
-        const termo = normalizar(searchInput.value);
-
-        let postosEncontrados = 0;
-        let colaboradoresEncontrados = 0;
-
-        employeeCards.forEach(card => {
-            const texto = normalizar(card.dataset.search);
-            const encontrado = !termo || texto.includes(termo);
-
-            card.style.display = encontrado ? "flex" : "none";
-
-            if (termo && encontrado) {
-                colaboradoresEncontrados++;
-            }
-        });
-
-        nodes.forEach(node => {
-            const texto = normalizar(node.dataset.search);
-            const encontrado = !termo || texto.includes(termo);
-
-            node.style.display = encontrado ? "" : "none";
-
-            if (termo && encontrado) {
-                postosEncontrados++;
-                node.open = true;
-            }
-
-            if (!termo) {
-                node.open = node.dataset.level === "1";
-            }
-        });
-
-        emptyMessage.style.display =
-            termo && postosEncontrados === 0 ? "block" : "none";
+    function plural(n, um, varios) {
+        return n === 1 ? um : varios;
     }
 
-    searchInput.addEventListener("input", pesquisar);
+    function iniciais(nome) {
+        const partes = String(nome || "").trim().split(/\s+/).filter(function (p) {
+            return p.length > 2 || /^[A-ZÀ-Ú]/.test(p) && p.length > 1;
+        });
+        if (!partes.length) return "?";
+        const primeira = partes[0][0];
+        const ultima = partes.length > 1 ? partes[partes.length - 1][0] : "";
+        return (primeira + ultima).toUpperCase();
+    }
 
-    clearButton.addEventListener("click", () => {
-        searchInput.value = "";
-        pesquisar();
-        searchInput.focus();
+    function linkPosto(id, matricula) {
+        return "#/posto/" + id + (matricula ? "/" + matricula : "");
+    }
+
+    /* ---------- Totais de cada área ---------- */
+
+    function somar(id) {
+        const posto = postos[id];
+        let pessoas = posto.pessoas.length;
+        let abaixo = 0;
+
+        posto.filhos.forEach(function (filhoId) {
+            const filho = somar(filhoId);
+            pessoas += filho.pessoas;
+            abaixo += 1 + filho.abaixo;
+        });
+
+        posto.totalPessoas = pessoas;
+        posto.totalAbaixo = abaixo;
+        return { pessoas: pessoas, abaixo: abaixo };
+    }
+
+    raizes.forEach(somar);
+
+    function caminho(id) {
+        const lista = [];
+        const vistos = {};
+        let atual = postos[id];
+
+        while (atual && !vistos[atual.id]) {
+            vistos[atual.id] = true;
+            lista.unshift(atual);
+            atual = atual.superior ? postos[atual.superior] : null;
+        }
+
+        return lista;
+    }
+
+    /* ---------- Peças da tela ---------- */
+
+    function foto(pessoa) {
+        const moldura = el("span", "foto");
+
+        if (pessoa.foto) {
+            const img = document.createElement("img");
+            img.src = pessoa.foto;
+            img.alt = "";
+            img.loading = "lazy";
+            img.addEventListener("error", function () {
+                img.remove();
+                moldura.textContent = iniciais(pessoa.nome);
+            });
+            moldura.appendChild(img);
+        } else {
+            moldura.textContent = iniciais(pessoa.nome);
+        }
+
+        return moldura;
+    }
+
+    function dadosPessoa(pessoa) {
+        const linha = el("span", "pessoa-dados");
+        linha.appendChild(el("span", null, "Matrícula " + pessoa.matricula));
+
+        const vinculo = el("span", "vinculo", pessoa.vinculo);
+        if (normalizar(pessoa.vinculo) === "terceiro") vinculo.classList.add("terceiro");
+        linha.appendChild(vinculo);
+
+        return linha;
+    }
+
+    function cartaoPessoa(pessoa, destaque) {
+        const cartao = el("div", "pessoa");
+        if (destaque) cartao.classList.add("destaque");
+
+        const texto = el("div", "pessoa-texto");
+        texto.appendChild(el("strong", "pessoa-nome", pessoa.nome));
+        texto.appendChild(dadosPessoa(pessoa));
+
+        cartao.appendChild(foto(pessoa));
+        cartao.appendChild(texto);
+        return cartao;
+    }
+
+    function seta() {
+        const circulo = el("span", "seta");
+        circulo.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+        return circulo;
+    }
+
+    function cartaoPosto(posto, mostrarCaminho) {
+        const cartao = el("a", "posto");
+        cartao.href = linkPosto(posto.id);
+
+        const topo = el("div");
+        topo.appendChild(el("span", "etiqueta", "Nível " + posto.nivel));
+        cartao.appendChild(topo);
+
+        cartao.appendChild(el("h4", "posto-nome", posto.nome));
+        if (posto.detalhe) cartao.appendChild(el("p", "posto-detalhe", posto.detalhe));
+
+        if (mostrarCaminho) {
+            const acima = caminho(posto.id).slice(0, -1).map(function (p) { return p.nome; });
+            if (acima.length) cartao.appendChild(el("p", "posto-caminho", acima.join(" › ")));
+        }
+
+        if (posto.pessoas.length) {
+            const rostos = el("div", "rostos");
+            posto.pessoas.slice(0, 4).forEach(function (pessoa) {
+                rostos.appendChild(foto(pessoa));
+            });
+            if (posto.pessoas.length > 4) {
+                rostos.appendChild(el("span", "foto resto", "+" + (posto.pessoas.length - 4)));
+            }
+            cartao.appendChild(rostos);
+        }
+
+        const rodape = el("div", "posto-rodape");
+        const contagem = el("span", "posto-contagem");
+
+        const pessoas = el("b", null, String(posto.totalPessoas));
+        contagem.appendChild(pessoas);
+        contagem.appendChild(document.createTextNode(
+            " " + plural(posto.totalPessoas, "pessoa", "pessoas") + (posto.filhos.length ? " na área" : "")
+        ));
+
+        if (posto.totalAbaixo) {
+            contagem.appendChild(el("br"));
+            contagem.appendChild(el("b", null, String(posto.totalAbaixo)));
+            contagem.appendChild(document.createTextNode(
+                " " + plural(posto.totalAbaixo, "posto abaixo", "postos abaixo")
+            ));
+        }
+
+        rodape.appendChild(contagem);
+        rodape.appendChild(seta());
+        cartao.appendChild(rodape);
+
+        return cartao;
+    }
+
+    function tituloSecao(titulo, detalhe) {
+        const cabecalho = el("div", "secao-titulo");
+        cabecalho.appendChild(el("h3", null, titulo));
+        if (detalhe) cabecalho.appendChild(el("span", null, detalhe));
+        return cabecalho;
+    }
+
+    function listaPessoas(pessoas, criarCartao) {
+        const bloco = el("div");
+        const grade = el("div", "pessoas");
+        bloco.appendChild(grade);
+
+        let mostradas = 0;
+        const botao = el("button", "mais");
+        botao.type = "button";
+
+        function mostrarMais() {
+            pessoas.slice(mostradas, mostradas + PESSOAS_POR_VEZ).forEach(function (pessoa) {
+                grade.appendChild(criarCartao(pessoa));
+            });
+            mostradas = Math.min(mostradas + PESSOAS_POR_VEZ, pessoas.length);
+
+            const faltam = pessoas.length - mostradas;
+            botao.hidden = faltam <= 0;
+            botao.textContent = "Mostrar mais " + Math.min(faltam, PESSOAS_POR_VEZ) + " de " + faltam;
+        }
+
+        botao.addEventListener("click", mostrarMais);
+        bloco.appendChild(botao);
+        mostrarMais();
+
+        return bloco;
+    }
+
+    function montarTrilha(itens) {
+        trilha.replaceChildren();
+
+        itens.forEach(function (item, indice) {
+            const li = el("li");
+
+            if (indice === itens.length - 1) {
+                const atual = el("span", null, item.texto);
+                atual.setAttribute("aria-current", "page");
+                li.appendChild(atual);
+            } else {
+                const link = el("a", null, item.texto);
+                link.href = item.href;
+                li.appendChild(link);
+            }
+
+            trilha.appendChild(li);
+        });
+    }
+
+    /* ---------- Telas ---------- */
+
+    function telaInicio() {
+        if (raizes.length === 1) {
+            telaPosto(raizes[0]);
+            return;
+        }
+
+        montarTrilha([{ texto: "Início" }]);
+        conteudo.replaceChildren();
+
+        const secao = el("section");
+        secao.appendChild(tituloSecao(
+            "Estrutura da instituição",
+            "Escolha uma área para ver a equipe e os postos abaixo dela."
+        ));
+
+        if (!raizes.length) {
+            secao.appendChild(el("p", "vazio", "Nenhum posto encontrado."));
+        } else {
+            const grade = el("div", "postos");
+            raizes.forEach(function (id) { grade.appendChild(cartaoPosto(postos[id])); });
+            secao.appendChild(grade);
+        }
+
+        conteudo.appendChild(secao);
+    }
+
+    function telaPosto(id, matriculaDestaque) {
+        const posto = postos[id];
+
+        if (!posto) {
+            telaInicio();
+            return;
+        }
+
+        const acima = caminho(id);
+        const soUmaRaiz = raizes.length === 1;
+        const itens = [];
+
+        if (!soUmaRaiz) itens.push({ texto: "Início", href: "#/" });
+
+        acima.forEach(function (p, indice) {
+            itens.push({
+                texto: soUmaRaiz && indice === 0 ? "Início · " + p.nome : p.nome,
+                href: soUmaRaiz && indice === 0 ? "#/" : linkPosto(p.id)
+            });
+        });
+
+        montarTrilha(itens);
+        conteudo.replaceChildren();
+
+        /* Painel do posto */
+
+        const painel = el("section", "painel");
+        const texto = el("div", "painel-texto");
+
+        texto.appendChild(el("span", "etiqueta", "Nível " + posto.nivel));
+        texto.appendChild(el("h2", null, posto.nome));
+        if (posto.detalhe) texto.appendChild(el("p", "painel-detalhe", posto.detalhe));
+
+        const superior = posto.superior ? postos[posto.superior] : null;
+
+        if (superior || !soUmaRaiz) {
+            const voltar = el("a", "voltar", "← Voltar para " + (superior ? superior.nome : "o início"));
+            voltar.href = superior ? linkPosto(superior.id) : "#/";
+            texto.appendChild(voltar);
+        }
+
+        painel.appendChild(texto);
+
+        const numeros = el("dl", "painel-numeros");
+        [
+            [posto.pessoas.length, "neste posto"],
+            [posto.totalPessoas, "em toda a área"],
+            [posto.totalAbaixo, plural(posto.totalAbaixo, "posto abaixo", "postos abaixo")]
+        ].forEach(function (par) {
+            const caixa = el("div");
+            caixa.appendChild(el("dd", null, String(par[0])));
+            caixa.appendChild(el("dt", null, par[1]));
+            numeros.appendChild(caixa);
+        });
+        painel.appendChild(numeros);
+
+        conteudo.appendChild(painel);
+
+        /* Equipe do posto */
+
+        const equipe = el("section", "secao");
+        equipe.appendChild(tituloSecao(
+            "Quem ocupa este posto",
+            posto.pessoas.length
+                ? posto.pessoas.length + " " + plural(posto.pessoas.length, "colaborador", "colaboradores")
+                : null
+        ));
+
+        if (posto.pessoas.length) {
+            /* A pessoa procurada vem primeiro, para não ficar escondida. */
+            const ordenadas = posto.pessoas.slice();
+            const destaque = matriculaDestaque
+                ? ordenadas.findIndex(function (p) { return String(p.matricula) === String(matriculaDestaque); })
+                : -1;
+            if (destaque > 0) ordenadas.unshift(ordenadas.splice(destaque, 1)[0]);
+
+            equipe.appendChild(listaPessoas(ordenadas, function (pessoa) {
+                return cartaoPessoa(pessoa, destaque >= 0 && pessoa === ordenadas[0]);
+            }));
+        } else {
+            equipe.appendChild(el("p", "vazio", "Nenhum colaborador vinculado a este posto."));
+        }
+
+        conteudo.appendChild(equipe);
+
+        /* Postos abaixo */
+
+        if (posto.filhos.length) {
+            const abaixo = el("section", "secao");
+            abaixo.appendChild(tituloSecao(
+                "Postos subordinados",
+                posto.filhos.length + " " + plural(posto.filhos.length, "posto ligado", "postos ligados") + " diretamente"
+            ));
+
+            const grade = el("div", "postos");
+            posto.filhos.forEach(function (filhoId) {
+                grade.appendChild(cartaoPosto(postos[filhoId]));
+            });
+            abaixo.appendChild(grade);
+
+            conteudo.appendChild(abaixo);
+        }
+    }
+
+    function telaBusca(termo) {
+        const alvo = normalizar(termo);
+        const pessoasAchadas = [];
+        const postosAchados = [];
+
+        Object.keys(postos).forEach(function (id) {
+            const posto = postos[id];
+
+            if (normalizar([posto.nome, posto.detalhe, posto.codigo].join(" ")).includes(alvo)) {
+                postosAchados.push(posto);
+            }
+
+            posto.pessoas.forEach(function (pessoa) {
+                if (normalizar([pessoa.nome, pessoa.matricula, pessoa.vinculo].join(" ")).includes(alvo)) {
+                    pessoasAchadas.push({ pessoa: pessoa, posto: posto });
+                }
+            });
+        });
+
+        pessoasAchadas.sort(function (a, b) { return a.pessoa.nome.localeCompare(b.pessoa.nome, "pt-BR"); });
+        postosAchados.sort(function (a, b) { return a.nome.localeCompare(b.nome, "pt-BR"); });
+
+        montarTrilha([{ texto: "Início", href: "#/" }, { texto: "Pesquisa" }]);
+        conteudo.replaceChildren();
+
+        if (!pessoasAchadas.length && !postosAchados.length) {
+            conteudo.appendChild(el("p", "vazio", "Nenhum resultado encontrado para “" + termo.trim() + "”."));
+            return;
+        }
+
+        function aviso(total) {
+            return total > LIMITE_RESULTADOS
+                ? "mostrando " + LIMITE_RESULTADOS + " de " + total + " · refine a pesquisa para ver menos"
+                : total + " " + plural(total, "resultado", "resultados");
+        }
+
+        if (pessoasAchadas.length) {
+            const secao = el("section");
+            secao.appendChild(tituloSecao("Pessoas", aviso(pessoasAchadas.length)));
+
+            const grade = el("div", "pessoas");
+            pessoasAchadas.slice(0, LIMITE_RESULTADOS).forEach(function (achado) {
+                const cartao = el("a", "pessoa");
+                cartao.href = linkPosto(achado.posto.id, achado.pessoa.matricula);
+
+                const texto = el("div", "pessoa-texto");
+                texto.appendChild(el("strong", "pessoa-nome", achado.pessoa.nome));
+                texto.appendChild(el("span", "pessoa-posto", achado.posto.nome));
+                texto.appendChild(dadosPessoa(achado.pessoa));
+
+                cartao.appendChild(foto(achado.pessoa));
+                cartao.appendChild(texto);
+                grade.appendChild(cartao);
+            });
+            secao.appendChild(grade);
+            conteudo.appendChild(secao);
+        }
+
+        if (postosAchados.length) {
+            const secao = el("section", pessoasAchadas.length ? "secao" : "");
+            secao.appendChild(tituloSecao("Postos", aviso(postosAchados.length)));
+
+            const grade = el("div", "postos");
+            postosAchados.slice(0, LIMITE_RESULTADOS).forEach(function (posto) {
+                grade.appendChild(cartaoPosto(posto, true));
+            });
+            secao.appendChild(grade);
+            conteudo.appendChild(secao);
+        }
+    }
+
+    /* ---------- Navegação ---------- */
+
+    function mostrar() {
+        const termo = campoBusca.value;
+        botaoLimpar.hidden = !termo;
+
+        if (normalizar(termo).length >= 2) {
+            telaBusca(termo);
+            return;
+        }
+
+        const partes = location.hash.replace(/^#\/?/, "").split("/");
+
+        if (partes[0] === "posto" && partes[1]) {
+            telaPosto(partes[1], partes[2]);
+        } else {
+            telaInicio();
+        }
+    }
+
+    function limparBusca() {
+        campoBusca.value = "";
+    }
+
+    campoBusca.addEventListener("input", mostrar);
+
+    botaoLimpar.addEventListener("click", function () {
+        limparBusca();
+        mostrar();
+        campoBusca.focus();
     });
+
+    /* Ao abrir um resultado, a pesquisa sai da frente e o posto aparece. */
+    document.addEventListener("click", function (evento) {
+        const link = evento.target.closest("a[href^='#/']");
+        if (!link) return;
+
+        const mesmoLugar = link.getAttribute("href") === location.hash;
+        limparBusca();
+        if (mesmoLugar) mostrar();
+    });
+
+    window.addEventListener("hashchange", function () {
+        mostrar();
+        const topo = document.querySelector("main").getBoundingClientRect().top;
+        if (topo < 0) window.scrollBy({ top: topo - 12 });
+    });
+
+    mostrar();
+})();
 </script>
 
 </body>
