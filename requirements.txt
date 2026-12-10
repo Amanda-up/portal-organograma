@@ -1,0 +1,9 @@
+asgiref==3.13.0
+Django==5.2.20
+gunicorn==27.0.1
+psycopg==3.3.10
+psycopg-binary==3.3.10
+pyodbc==5.5.0
+python-dotenv==1.2.4
+sqlparse==0.6.1
+typing_extensions==4.16.0

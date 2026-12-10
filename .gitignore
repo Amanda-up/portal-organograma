@@ -1,0 +1,42 @@
+# Credenciais e variáveis de ambiente
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+
+# Ambiente virtual
+venv/
+.venv/
+env/
+
+# Django
+staticfiles/
+*.sqlite3
+
+# Fotografias e arquivos dos colaboradores
+media/fotos/
+media/*.jpg
+media/*.jpeg
+media/*.png
+
+# Logs e arquivos de execução
+logs/
+*.log
+
+# Backups
+*_backup.html
+*.bak
+
+# IDE
+.vscode/
+.idea/
+
+# Sistema operacional
+.DS_Store
+Thumbs.db

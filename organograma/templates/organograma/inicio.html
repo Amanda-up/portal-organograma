@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organograma Institucional | AEBMG</title>
+
+    <style>
+        :root {
+            --primary: #123b63;
+            --primary-light: #eaf1f8;
+            --accent: #3976a8;
+            --background: #f3f6fa;
+            --border: #dce5ee;
+            --text: #26384a;
+            --muted: #75869a;
+            --white: #fff;
+            --shadow: 0 3px 14px rgba(24, 54, 82, .06);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: var(--background);
+            color: var(--text);
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        header {
+            background: linear-gradient(120deg, #102f50, #1b527f);
+            color: white;
+            padding: 30px 5%;
+            box-shadow: 0 3px 12px rgba(0,0,0,.12);
+        }
+
+        .header-content {
+            max-width: 1550px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            gap: 17px;
+        }
+
+        .brand-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 13px;
+            background: rgba(255,255,255,.13);
+            display: grid;
+            place-items: center;
+            font-size: 27px;
+        }
+
+        header h1 {
+            margin: 0 0 6px;
+            font-size: 26px;
+            font-weight: 650;
+            letter-spacing: .2px;
+        }
+
+        header p {
+            margin: 0;
+            color: #d5e3ef;
+            font-size: 14px;
+        }
+
+        main {
+            max-width: 1550px;
+            margin: 30px auto;
+            padding: 0 25px;
+        }
+
+        .section-heading {
+            margin-bottom: 17px;
+        }
+
+        .section-heading h2 {
+            margin: 0 0 5px;
+            font-size: 20px;
+            color: var(--primary);
+        }
+
+        .section-heading p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 17px;
+            margin-bottom: 24px;
+        }
+
+        .metric {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 21px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            box-shadow: var(--shadow);
+        }
+
+        .metric-icon {
+            width: 49px;
+            height: 49px;
+            border-radius: 12px;
+            background: var(--primary-light);
+            display: grid;
+            place-items: center;
+            color: var(--primary);
+            font-size: 23px;
+            flex-shrink: 0;
+        }
+
+        .metric strong {
+            display: block;
+            color: var(--primary);
+            font-size: 27px;
+            line-height: 1.2;
+        }
+
+        .metric span {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .search-panel, .tree-panel {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            box-shadow: var(--shadow);
+        }
+
+        .search-panel {
+            padding: 22px;
+            margin-bottom: 23px;
+        }
+
+        .search-panel label {
+            display: block;
+            font-size: 14px;
+            font-weight: 650;
+            margin-bottom: 11px;
+            color: var(--primary);
+        }
+
+        .search-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-row input {
+            flex: 1;
+            min-width: 0;
+            padding: 14px 16px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            outline: none;
+            font-size: 14px;
+            background: #fbfcfe;
+        }
+
+        .search-row input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(57,118,168,.12);
+        }
+
+        .search-row button {
+            border: 0;
+            border-radius: 9px;
+            padding: 0 23px;
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background .2s;
+        }
+
+        .search-row button:hover {
+            background: #245b88;
+        }
+
+        .search-hint {
+            margin-top: 9px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .tree-panel {
+            padding: 25px;
+            overflow: hidden;
+        }
+
+        .tree-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 22px;
+            padding-bottom: 17px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .tree-title h2 {
+            margin: 0;
+            font-size: 19px;
+            color: var(--primary);
+        }
+
+        .tree-title span {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        #organograma-tree {
+            overflow-x: auto;
+            padding: 4px 2px 15px;
+        }
+
+        .posto-node {
+            margin: 13px 0 13px 15px;
+            padding-left: 19px;
+            border-left: 2px solid #d7e4ef;
+            position: relative;
+        }
+
+        .posto-node::before {
+            content: "";
+            position: absolute;
+            left: -2px;
+            top: 27px;
+            width: 19px;
+            border-top: 2px solid #d7e4ef;
+        }
+
+        #organograma-tree > .posto-node {
+            margin-left: 0;
+            padding-left: 0;
+            border-left: 0;
+        }
+
+        #organograma-tree > .posto-node::before {
+            display: none;
+        }
+
+        .posto-node > summary {
+            list-style: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-height: 62px;
+            padding: 13px 16px;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            background: #fff;
+            transition: border .2s, background .2s, box-shadow .2s;
+        }
+
+        .posto-node > summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .posto-node > summary:hover {
+            border-color: #a9c3da;
+            background: #f8fbfe;
+            box-shadow: 0 3px 10px rgba(20,60,95,.06);
+        }
+
+        .arrow {
+            width: 27px;
+            height: 27px;
+            display: grid;
+            place-items: center;
+            border-radius: 7px;
+            background: var(--primary-light);
+            color: var(--primary);
+            flex-shrink: 0;
+            font-size: 12px;
+            transition: transform .2s;
+        }
+
+        details[open] > summary .arrow {
+            transform: rotate(90deg);
+        }
+
+        .posto-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .posto-info strong {
+            display: block;
+            font-size: 14px;
+            font-weight: 650;
+            color: #253d55;
+        }
+
+        .posto-info small {
+            display: block;
+            color: var(--muted);
+            margin-top: 4px;
+            font-size: 11px;
+        }
+
+        .posto-count {
+            white-space: nowrap;
+            color: #6d8094;
+            font-size: 11px;
+            background: #f1f5f9;
+            border-radius: 20px;
+            padding: 6px 10px;
+        }
+
+        .employees {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 12px;
+            padding: 15px 0 8px 5px;
+        }
+
+        .employee-card {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            min-width: 0;
+            padding: 13px;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            background: white;
+            transition: transform .2s, box-shadow .2s;
+        }
+
+        .employee-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(20,60,95,.08);
+        }
+
+        .employee-photo, .photo-placeholder {
+            width: 61px;
+            height: 68px;
+            flex-shrink: 0;
+            border-radius: 9px;
+            object-fit: cover;
+            background: #eaf0f5;
+        }
+
+        .photo-placeholder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #8295a8;
+            font-size: 25px;
+        }
+
+        .employee-info {
+            min-width: 0;
+        }
+
+        .employee-info strong {
+            display: block;
+            font-size: 12px;
+            line-height: 1.4;
+            overflow-wrap: anywhere;
+            color: #263d53;
+        }
+
+        .employee-info small {
+            display: block;
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 5px;
+        }
+
+        .empty-search {
+            display: none;
+            padding: 35px 15px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        footer {
+            margin-top: 35px;
+            padding: 25px 15px;
+            background: #102f50;
+            color: #dce7f1;
+            text-align: center;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        footer strong {
+            color: white;
+            font-weight: 650;
+        }
+
+        @media (max-width: 700px) {
+            header { padding: 23px 20px; }
+            header h1 { font-size: 21px; }
+            main { padding: 0 13px; margin: 20px auto; }
+            .dashboard { grid-template-columns: 1fr; gap: 10px; }
+            .metric { padding: 15px; }
+            .search-panel { padding: 16px; }
+            .search-row { flex-direction: column; }
+            .search-row button { padding: 13px; }
+            .tree-panel { padding: 15px 11px; }
+            .tree-title { align-items: flex-start; flex-direction: column; }
+            .posto-node { margin-left: 5px; padding-left: 12px; }
+            .posto-node > summary { padding: 11px 9px; gap: 8px; }
+            .posto-count { display: none; }
+            .employees { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-content">
+        <div class="brand-icon">⌘</div>
+        <div>
+            <h1>Organograma Institucional</h1>
+            <p>Hospital Evangélico · AEBMG</p>
+        </div>
+    </div>
+</header>
+
+<main>
+
+    <div class="section-heading">
+        <h2>Visão geral</h2>
+        <p>Consulte a estrutura organizacional e os colaboradores da instituição.</p>
+    </div>
+
+    <section class="dashboard">
+        <div class="metric">
+            <div class="metric-icon">▦</div>
+            <div>
+                <strong>{{ total_postos }}</strong>
+                <span>Postos organizacionais</span>
+            </div>
+        </div>
+
+        <div class="metric">
+            <div class="metric-icon">♙</div>
+            <div>
+                <strong>{{ total_colaboradores }}</strong>
+                <span>Colaboradores vinculados</span>
+            </div>
+        </div>
+
+        <div class="metric">
+            <div class="metric-icon">▧</div>
+            <div>
+                <strong>{{ total_fotos }}</strong>
+                <span>Fotografias disponíveis</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="search-panel">
+        <label for="search">Pesquisar na estrutura organizacional</label>
+
+        <div class="search-row">
+            <input
+                type="search"
+                id="search"
+                placeholder="Digite o nome, matrícula ou cargo..."
+                autocomplete="off"
+            >
+            <button type="button" id="clear-search">Limpar pesquisa</button>
+        </div>
+
+        <div class="search-hint">
+            A pesquisa localiza colaboradores e cargos em todos os níveis da hierarquia.
+        </div>
+    </section>
+
+    <section class="tree-panel">
+        <div class="tree-title">
+            <h2>Estrutura hierárquica</h2>
+            <span>Selecione um cargo para expandir ou recolher sua estrutura.</span>
+        </div>
+
+        <div id="organograma-tree">
+            {% for node in raizes %}
+                {% include "organograma/_posto.html" with node=node %}
+            {% empty %}
+                <p>Nenhum posto encontrado.</p>
+            {% endfor %}
+        </div>
+
+        <div class="empty-search" id="empty-search">
+            Nenhum resultado encontrado para essa pesquisa.
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    Desenvolvido por <strong>Amanda Rafaela de Oliveira</strong><br>
+    Setor de Tecnologia da Informação
+</footer>
+
+<script>
+    const searchInput = document.getElementById("search");
+    const clearButton = document.getElementById("clear-search");
+    const emptyMessage = document.getElementById("empty-search");
+
+    const nodes = Array.from(document.querySelectorAll(".posto-node"));
+    const employeeCards = Array.from(document.querySelectorAll(".employee-card"));
+
+    function normalizar(texto) {
+        return (texto || "")
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .toLowerCase()
+            .trim();
+    }
+
+    function pesquisar() {
+        const termo = normalizar(searchInput.value);
+
+        let postosEncontrados = 0;
+        let colaboradoresEncontrados = 0;
+
+        employeeCards.forEach(card => {
+            const texto = normalizar(card.dataset.search);
+            const encontrado = !termo || texto.includes(termo);
+
+            card.style.display = encontrado ? "flex" : "none";
+
+            if (termo && encontrado) {
+                colaboradoresEncontrados++;
+            }
+        });
+
+        nodes.forEach(node => {
+            const texto = normalizar(node.dataset.search);
+            const encontrado = !termo || texto.includes(termo);
+
+            node.style.display = encontrado ? "" : "none";
+
+            if (termo && encontrado) {
+                postosEncontrados++;
+                node.open = true;
+            }
+
+            if (!termo) {
+                node.open = node.dataset.level === "1";
+            }
+        });
+
+        emptyMessage.style.display =
+            termo && postosEncontrados === 0 ? "block" : "none";
+    }
+
+    searchInput.addEventListener("input", pesquisar);
+
+    clearButton.addEventListener("click", () => {
+        searchInput.value = "";
+        pesquisar();
+        searchInput.focus();
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,55 @@
+<details
+    class="posto-node"
+    data-level="{{ node.posto.idepos }}"
+    data-search="{{ node.search_text }}"
+    {% if node.posto.idepos == 1 %}open{% endif %}
+>
+    <summary>
+        <span class="arrow">▶</span>
+
+        <div class="posto-info">
+            <strong>{{ node.posto.descricao|default:node.posto.postra }}</strong>
+
+            {% if node.posto.descricao_completa %}
+                <small>{{ node.posto.descricao_completa }}</small>
+            {% endif %}
+        </div>
+
+        <span class="posto-count">
+            {{ node.colaboradores|length }} colaborador(es)
+            · {{ node.filhos|length }} subordinado(s)
+        </span>
+    </summary>
+
+    {% if node.colaboradores %}
+        <div class="employees">
+            {% for colaborador in node.colaboradores %}
+                <div
+                    class="employee-card"
+                    data-search="{{ colaborador.nome }} {{ colaborador.numcad }} {{ colaborador.tipo_vinculo }} {{ node.posto.descricao }} {{ node.posto.descricao_completa }}"
+                >
+                    {% if colaborador.foto %}
+                        <img
+                            class="employee-photo"
+                            src="{{ colaborador.foto_url }}"
+                            alt="{{ colaborador.nome }}"
+                            loading="lazy"
+                        >
+                    {% else %}
+                        <div class="photo-placeholder">👤</div>
+                    {% endif %}
+
+                    <div class="employee-info">
+                        <strong>{{ colaborador.nome }}</strong>
+                        <small>Matrícula: {{ colaborador.numcad }}</small>
+                        <small>{{ colaborador.tipo_vinculo }}</small>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    {% for filho in node.filhos %}
+        {% include "organograma/_posto.html" with node=filho %}
+    {% endfor %}
+</details>
