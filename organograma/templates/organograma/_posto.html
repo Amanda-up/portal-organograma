@@ -1,55 +1,104 @@
-<details
-    class="posto-node"
+<div
+    class="tree-branch"
     data-level="{{ node.posto.idepos }}"
-    data-search="{{ node.search_text }}"
-    {% if node.posto.idepos == 1 %}open{% endif %}
+    data-pospos="{{ node.posto.pospos }}"
+    data-search="{{ node.search_text|default:node.posto.descricao }}"
 >
-    <summary>
-        <span class="arrow">▶</span>
+    <details
+        class="posto-node"
+        data-level="{{ node.posto.idepos }}"
+        data-search="{{ node.search_text|default:node.posto.descricao }}"
+        {% if node.posto.idepos == 1 %}open{% endif %}
+    >
+        <summary class="posto-card {% if node.posto.idepos == 1 %}posto-card--root{% endif %}">
+            <div class="posto-avatars-group {% if node.colaboradores|length > 1 %}is-multiple{% endif %}">
+                {% if node.colaboradores %}
+                    {% for colab in node.colaboradores %}
+                        {% if colab.foto and colab.foto_url %}
+                            <div class="posto-avatar has-photo" title="{{ colab.nome }}">
+                                <img
+                                    src="{{ colab.foto_url }}"
+                                    alt="{{ colab.nome }}"
+                                    loading="lazy"
+                                >
+                            </div>
+                        {% else %}
+                            <div class="posto-avatar" title="{{ colab.nome }}" aria-hidden="true">👤</div>
+                        {% endif %}
+                    {% endfor %}
+                {% else %}
+                    <div class="posto-avatar" title="Posto sem ocupante" aria-hidden="true">👤</div>
+                {% endif %}
+            </div>
 
-        <div class="posto-info">
-            <strong>{{ node.posto.descricao|default:node.posto.postra }}</strong>
+            <div class="posto-body">
+                <span class="posto-tag">
+                    {% if node.posto.idepos == 1 %}Diretoria{% else %}Nível {{ node.posto.idepos }}{% endif %}
+                </span>
+                {% with titulo=node.posto.descricao|default:node.posto.postra %}
+                    <strong class="posto-title">{{ titulo }}</strong>
+                    {% if node.posto.pospos %}
+                        <small class="posto-subtitle">Posição: {{ node.posto.pospos }} · Posto: {{ node.posto.postra }}</small>
+                    {% endif %}
+                {% endwith %}
+            </div>
 
-            {% if node.posto.descricao_completa %}
-                <small>{{ node.posto.descricao_completa }}</small>
+            <div class="posto-meta">
+                <span>{{ node.colaboradores|length }} colab.</span>
+                <span>·</span>
+                <span>{{ node.filhos|length }} sub.</span>
+                <span class="posto-chevron" aria-hidden="true">▾</span>
+            </div>
+
+            <span class="posto-bar"></span>
+        </summary>
+
+        <div class="posto-content">
+            {% if node.colaboradores %}
+                <div class="team-list">
+                    {% for colaborador in node.colaboradores %}
+                        <div
+                            class="employee-card"
+                            data-search="{{ colaborador.nome }} {{ colaborador.numcad }} {{ colaborador.get_tipcol_display|default:colaborador.tipcol }} {{ node.posto.descricao }} {{ node.posto.pospos }}"
+                        >
+                            {% if colaborador.foto and colaborador.foto_url %}
+                                <img
+                                    class="employee-photo"
+                                    src="{{ colaborador.foto_url }}"
+                                    alt="{{ colaborador.nome }}"
+                                    loading="lazy"
+                                >
+                            {% else %}
+                                <div class="photo-placeholder" aria-hidden="true">👤</div>
+                            {% endif %}
+
+                            <div class="employee-info">
+                                <strong>{{ colaborador.nome }}</strong>
+                                <small>Matrícula: {{ colaborador.numcad }}</small>
+                                <span class="vinculo-badge">
+                                    {% if colaborador.get_tipcol_display %}
+                                        {{ colaborador.get_tipcol_display }}
+                                    {% elif colaborador.tipcol == 1 %}
+                                        Próprio
+                                    {% elif colaborador.tipcol == 2 %}
+                                        Terceiro
+                                    {% else %}
+                                        {{ colaborador.tipcol }}
+                                    {% endif %}
+                                </span>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            {% if node.filhos %}
+                <div class="children-row">
+                    {% for filho in node.filhos %}
+                        {% include "organograma/_posto.html" with node=filho %}
+                    {% endfor %}
+                </div>
             {% endif %}
         </div>
-
-        <span class="posto-count">
-            {{ node.colaboradores|length }} colaborador(es)
-            · {{ node.filhos|length }} subordinado(s)
-        </span>
-    </summary>
-
-    {% if node.colaboradores %}
-        <div class="employees">
-            {% for colaborador in node.colaboradores %}
-                <div
-                    class="employee-card"
-                    data-search="{{ colaborador.nome }} {{ colaborador.numcad }} {{ colaborador.tipo_vinculo }} {{ node.posto.descricao }} {{ node.posto.descricao_completa }}"
-                >
-                    {% if colaborador.foto %}
-                        <img
-                            class="employee-photo"
-                            src="{{ colaborador.foto_url }}"
-                            alt="{{ colaborador.nome }}"
-                            loading="lazy"
-                        >
-                    {% else %}
-                        <div class="photo-placeholder">👤</div>
-                    {% endif %}
-
-                    <div class="employee-info">
-                        <strong>{{ colaborador.nome }}</strong>
-                        <small>Matrícula: {{ colaborador.numcad }}</small>
-                        <small>{{ colaborador.tipo_vinculo }}</small>
-                    </div>
-                </div>
-            {% endfor %}
-        </div>
-    {% endif %}
-
-    {% for filho in node.filhos %}
-        {% include "organograma/_posto.html" with node=filho %}
-    {% endfor %}
-</details>
+    </details>
+</div>

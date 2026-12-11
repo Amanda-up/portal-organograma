@@ -5,147 +5,183 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Organograma Institucional | AEBMG</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;500;600&display=swap" rel="stylesheet">
+
     <style>
         :root {
-            --primary: #123b63;
-            --primary-light: #eaf1f8;
-            --accent: #3976a8;
-            --background: #f3f6fa;
-            --border: #dce5ee;
-            --text: #26384a;
-            --muted: #75869a;
-            --white: #fff;
-            --shadow: 0 3px 14px rgba(24, 54, 82, .06);
+            --primary: #004876;
+            --primary-dark: #002e4d;
+            --primary-mid: #005d99;
+            --primary-light: #e6f0f7;
+            --accent: #ffa400;
+            --accent-hover: #e89500;
+            --accent-soft: #fff6e5;
+            --line: #8fb4d1;
+            --bg-top: #e9f1f8;
+            --bg-bottom: #f5f8fb;
+            --border: #d2dfeb;
+            --text: #162938;
+            --muted: #5d7286;
+            --white: #ffffff;
+            --card-shadow: 0 6px 18px rgba(0, 72, 118, 0.08);
+            --soft-shadow: 0 3px 10px rgba(0, 72, 118, 0.05);
         }
 
-        * { box-sizing: border-box; }
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
 
         body {
             margin: 0;
-            background: var(--background);
+            min-height: 100vh;
+            background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 380px);
             color: var(--text);
-            font-family: "Segoe UI", Arial, sans-serif;
+            font-family: "Rubik", "Segoe UI", Arial, sans-serif;
+            font-weight: 300;
         }
 
         header {
-            background: linear-gradient(120deg, #102f50, #1b527f);
-            color: white;
-            padding: 30px 5%;
-            box-shadow: 0 3px 12px rgba(0,0,0,.12);
+            background: linear-gradient(120deg, var(--primary-dark), var(--primary) 65%, var(--primary-mid));
+            color: var(--white);
+            padding: 20px 24px;
+            border-bottom: 4px solid var(--accent);
+            box-shadow: 0 4px 16px rgba(0, 46, 77, 0.16);
         }
 
         .header-content {
-            max-width: 1550px;
-            margin: auto;
+            max-width: 100%;
+            margin: 0 auto;
             display: flex;
             align-items: center;
-            gap: 17px;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .brand-group {
+            display: flex;
+            align-items: center;
+            gap: 14px;
         }
 
         .brand-icon {
-            width: 52px;
-            height: 52px;
-            border-radius: 13px;
-            background: rgba(255,255,255,.13);
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            background: rgba(255, 164, 0, 0.16);
+            border: 1.5px solid rgba(255, 164, 0, 0.65);
+            color: var(--accent);
             display: grid;
             place-items: center;
-            font-size: 27px;
+            font-size: 22px;
+            font-weight: 600;
+            flex-shrink: 0;
         }
 
         header h1 {
-            margin: 0 0 6px;
-            font-size: 26px;
-            font-weight: 650;
-            letter-spacing: .2px;
+            margin: 0 0 2px;
+            font-size: 22px;
+            font-weight: 600;
+            letter-spacing: 0.2px;
         }
 
         header p {
             margin: 0;
-            color: #d5e3ef;
-            font-size: 14px;
+            color: #d6e7f4;
+            font-size: 13px;
+            font-weight: 300;
+        }
+
+        .header-badge {
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 11px;
+            font-weight: 500;
+            color: #eef6fc;
+            white-space: nowrap;
         }
 
         main {
-            max-width: 1550px;
-            margin: 30px auto;
-            padding: 0 25px;
-        }
-
-        .section-heading {
-            margin-bottom: 17px;
-        }
-
-        .section-heading h2 {
-            margin: 0 0 5px;
-            font-size: 20px;
-            color: var(--primary);
-        }
-
-        .section-heading p {
-            margin: 0;
-            color: var(--muted);
-            font-size: 13px;
+            width: 100%;
+            margin: 16px auto 28px;
+            padding: 0 14px;
         }
 
         .dashboard {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 17px;
-            margin-bottom: 24px;
+            gap: 12px;
+            margin-bottom: 14px;
         }
 
         .metric {
             display: flex;
             align-items: center;
-            gap: 16px;
-            padding: 21px;
+            gap: 14px;
+            padding: 13px 16px;
             background: var(--white);
             border: 1px solid var(--border);
-            border-radius: 13px;
-            box-shadow: var(--shadow);
+            border-left: 4px solid var(--primary);
+            border-radius: 12px;
+            box-shadow: var(--soft-shadow);
+        }
+
+        .metric:nth-child(2) {
+            border-left-color: var(--accent);
         }
 
         .metric-icon {
-            width: 49px;
-            height: 49px;
-            border-radius: 12px;
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
             background: var(--primary-light);
+            color: var(--primary);
             display: grid;
             place-items: center;
-            color: var(--primary);
-            font-size: 23px;
+            font-size: 18px;
+            font-weight: 600;
             flex-shrink: 0;
+        }
+
+        .metric:nth-child(2) .metric-icon {
+            background: var(--accent-soft);
+            color: var(--primary-dark);
         }
 
         .metric strong {
             display: block;
+            font-size: 22px;
+            font-weight: 600;
             color: var(--primary);
-            font-size: 27px;
-            line-height: 1.2;
+            line-height: 1.15;
         }
 
         .metric span {
-            color: var(--muted);
             font-size: 12px;
+            font-weight: 500;
+            color: var(--muted);
         }
 
         .search-panel, .tree-panel {
             background: var(--white);
             border: 1px solid var(--border);
-            border-radius: 13px;
-            box-shadow: var(--shadow);
+            border-radius: 14px;
+            box-shadow: var(--card-shadow);
         }
 
         .search-panel {
-            padding: 22px;
-            margin-bottom: 23px;
+            padding: 14px 18px;
+            margin-bottom: 14px;
         }
 
         .search-panel label {
             display: block;
-            font-size: 14px;
-            font-weight: 650;
-            margin-bottom: 11px;
+            margin-bottom: 8px;
+            font-size: 13px;
+            font-weight: 600;
             color: var(--primary);
         }
 
@@ -157,264 +193,466 @@
         .search-row input {
             flex: 1;
             min-width: 0;
-            padding: 14px 16px;
+            padding: 11px 14px;
             border: 1px solid var(--border);
             border-radius: 9px;
             outline: none;
-            font-size: 14px;
-            background: #fbfcfe;
+            font-family: "Rubik", sans-serif;
+            font-size: 13px;
+            font-weight: 300;
+            color: var(--text);
+            background: #f9fbfd;
+            transition: border-color 0.2s, box-shadow 0.2s;
         }
 
         .search-row input:focus {
-            border-color: var(--accent);
-            box-shadow: 0 0 0 3px rgba(57,118,168,.12);
+            border-color: var(--primary);
+            background: var(--white);
+            box-shadow: 0 0 0 3px rgba(255, 164, 0, 0.28);
         }
 
         .search-row button {
             border: 0;
             border-radius: 9px;
-            padding: 0 23px;
-            background: var(--primary);
-            color: white;
+            padding: 0 20px;
+            background: var(--accent);
+            color: var(--primary-dark);
+            font-family: "Rubik", sans-serif;
+            font-size: 12px;
             font-weight: 600;
             cursor: pointer;
-            transition: background .2s;
+            transition: background 0.2s, transform 0.15s;
         }
 
         .search-row button:hover {
-            background: #245b88;
+            background: var(--accent-hover);
         }
 
         .search-hint {
-            margin-top: 9px;
-            font-size: 12px;
+            margin-top: 7px;
+            font-size: 11px;
+            font-weight: 300;
             color: var(--muted);
         }
 
         .tree-panel {
-            padding: 25px;
-            overflow: hidden;
+            padding: 16px 12px 20px;
         }
 
         .tree-title {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 12px;
-            margin-bottom: 22px;
-            padding-bottom: 17px;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 12px;
+            padding: 0 8px 12px;
             border-bottom: 1px solid var(--border);
         }
 
         .tree-title h2 {
             margin: 0;
-            font-size: 19px;
+            font-size: 18px;
+            font-weight: 600;
             color: var(--primary);
         }
 
         .tree-title span {
             font-size: 12px;
+            font-weight: 300;
             color: var(--muted);
         }
 
         #organograma-tree {
-            overflow-x: auto;
-            padding: 4px 2px 15px;
+            position: relative;
+            overflow: auto;
+            max-height: 76vh;
+            padding: 28px 24px 28px;
+            cursor: grab;
+            user-select: none;
+            -webkit-user-select: none;
+            scrollbar-width: thin;
+            scrollbar-color: var(--line) var(--primary-light);
+        }
+
+        #organograma-tree.is-dragging {
+            cursor: grabbing;
+        }
+
+        #organograma-tree.is-dragging * {
+            cursor: grabbing !important;
+        }
+
+        .tree-lines-svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: visible;
+        }
+
+        .tree-lines-svg path {
+            fill: none;
+            stroke: var(--line);
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .tree-branch {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 0 0 auto;
+        }
+
+        #organograma-tree > .tree-branch {
+            min-width: max-content;
+            margin: 0 auto;
         }
 
         .posto-node {
-            margin: 13px 0 13px 15px;
-            padding-left: 19px;
-            border-left: 2px solid #d7e4ef;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .posto-card {
             position: relative;
-        }
-
-        .posto-node::before {
-            content: "";
-            position: absolute;
-            left: -2px;
-            top: 27px;
-            width: 19px;
-            border-top: 2px solid #d7e4ef;
-        }
-
-        #organograma-tree > .posto-node {
-            margin-left: 0;
-            padding-left: 0;
-            border-left: 0;
-        }
-
-        #organograma-tree > .posto-node::before {
-            display: none;
-        }
-
-        .posto-node > summary {
+            z-index: 2;
             list-style: none;
             cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            min-height: 62px;
-            padding: 13px 16px;
+            width: 218px;
+            margin-top: 20px;
+            padding: 28px 11px 11px;
+            background: var(--white);
             border: 1px solid var(--border);
-            border-radius: 11px;
-            background: #fff;
-            transition: border .2s, background .2s, box-shadow .2s;
+            border-radius: 13px;
+            box-shadow: var(--card-shadow);
+            text-align: center;
+            transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
         }
 
-        .posto-node > summary::-webkit-details-marker {
+        .posto-card::-webkit-details-marker {
             display: none;
         }
 
-        .posto-node > summary:hover {
-            border-color: #a9c3da;
-            background: #f8fbfe;
-            box-shadow: 0 3px 10px rgba(20,60,95,.06);
-        }
-
-        .arrow {
-            width: 27px;
-            height: 27px;
-            display: grid;
-            place-items: center;
-            border-radius: 7px;
-            background: var(--primary-light);
-            color: var(--primary);
-            flex-shrink: 0;
-            font-size: 12px;
-            transition: transform .2s;
-        }
-
-        details[open] > summary .arrow {
-            transform: rotate(90deg);
-        }
-
-        .posto-info {
-            flex: 1;
-            min-width: 0;
-        }
-
-        .posto-info strong {
-            display: block;
-            font-size: 14px;
-            font-weight: 650;
-            color: #253d55;
-        }
-
-        .posto-info small {
-            display: block;
-            color: var(--muted);
-            margin-top: 4px;
-            font-size: 11px;
-        }
-
-        .posto-count {
-            white-space: nowrap;
-            color: #6d8094;
-            font-size: 11px;
-            background: #f1f5f9;
-            border-radius: 20px;
-            padding: 6px 10px;
-        }
-
-        .employees {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-            gap: 12px;
-            padding: 15px 0 8px 5px;
-        }
-
-        .employee-card {
-            display: flex;
-            align-items: center;
-            gap: 13px;
-            min-width: 0;
-            padding: 13px;
-            border: 1px solid var(--border);
-            border-radius: 11px;
-            background: white;
-            transition: transform .2s, box-shadow .2s;
-        }
-
-        .employee-card:hover {
+        .posto-card:hover {
             transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(20,60,95,.08);
+            border-color: var(--primary);
+            box-shadow: 0 8px 20px rgba(0, 72, 118, 0.12);
         }
 
-        .employee-photo, .photo-placeholder {
-            width: 61px;
-            height: 68px;
-            flex-shrink: 0;
-            border-radius: 9px;
-            object-fit: cover;
-            background: #eaf0f5;
+        .posto-card--root {
+            width: 248px;
+            background: linear-gradient(180deg, #ffffff 0%, #f2f7fc 100%);
+            border-color: #9ec0dc;
+            box-shadow: 0 8px 24px rgba(0, 72, 118, 0.12);
         }
 
-        .photo-placeholder {
+        /* Avatares: único ou grupo lado a lado para todos os ocupantes do posto */
+        .posto-avatars-group {
+            position: absolute;
+            top: -19px;
+            left: 50%;
+            transform: translateX(-50%);
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #8295a8;
-            font-size: 25px;
+            flex-wrap: wrap;
+            max-width: 96%;
+            gap: 3px;
+        }
+
+        .posto-avatars-group.is-multiple {
+            padding: 2px 5px;
+            border-radius: 999px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            box-shadow: 0 3px 9px rgba(0, 72, 118, 0.14);
+        }
+
+        .posto-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: var(--primary-light);
+            border: 2px solid var(--white);
+            box-shadow: 0 3px 9px rgba(0, 72, 118, 0.16);
+            color: var(--primary);
+            display: grid;
+            place-items: center;
+            font-size: 15px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .posto-avatars-group.is-multiple .posto-avatar {
+            width: 26px;
+            height: 26px;
+            border-width: 1.5px;
+            box-shadow: none;
+            font-size: 11px;
+        }
+
+        .posto-avatar.has-photo {
+            border-color: var(--primary);
+        }
+
+        .posto-card--root .posto-avatar.has-photo {
+            border-color: var(--accent);
+        }
+
+        .posto-avatar img {
+            width: 100%;
+            height: 100%;
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            display: block;
+            pointer-events: none;
+        }
+
+        .posto-tag {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: var(--primary-light);
+            color: var(--primary);
+            font-size: 9.5px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.35px;
+            margin-bottom: 5px;
+        }
+
+        .posto-card--root .posto-tag {
+            background: var(--accent-soft);
+            color: var(--primary-dark);
+            border: 1px solid rgba(255, 164, 0, 0.6);
+        }
+
+        .posto-title {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--primary);
+            line-height: 1.25;
+            overflow-wrap: anywhere;
+        }
+
+        .posto-subtitle {
+            display: block;
+            margin-top: 3px;
+            font-size: 10px;
+            font-weight: 300;
+            color: var(--muted);
+            line-height: 1.25;
+            overflow-wrap: anywhere;
+        }
+
+        .posto-meta {
+            margin-top: 7px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 10px;
+            font-weight: 500;
+            color: var(--muted);
+        }
+
+        .posto-chevron {
+            display: inline-grid;
+            place-items: center;
+            width: 17px;
+            height: 17px;
+            border-radius: 5px;
+            background: var(--primary-light);
+            color: var(--primary);
+            font-size: 9px;
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        details[open] > .posto-card .posto-chevron {
+            transform: rotate(180deg);
+            background: var(--accent);
+            color: var(--primary-dark);
+        }
+
+        .posto-bar {
+            display: block;
+            width: 64%;
+            height: 3px;
+            margin: 8px auto 0;
+            border-radius: 999px;
+            background: var(--primary);
+        }
+
+        .posto-card--root .posto-bar {
+            background: var(--accent);
+            height: 4px;
+        }
+
+        .posto-content {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            padding-top: 18px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .team-list {
+            position: relative;
+            z-index: 2;
+            width: 218px;
+            margin-bottom: 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .team-list:last-child {
+            margin-bottom: 0;
+        }
+
+        .employee-card {
+            position: relative;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 7px 9px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-left: 3.5px solid var(--primary);
+            border-radius: 9px;
+            box-shadow: var(--soft-shadow);
+            transition: transform 0.18s, border-left-color 0.18s;
+        }
+
+        .employee-card:hover {
+            transform: translateY(-1px);
+            border-left-color: var(--accent);
+        }
+
+        .employee-photo, .photo-placeholder {
+            width: 38px;
+            height: 44px;
+            min-width: 38px;
+            max-width: 38px;
+            min-height: 44px;
+            max-height: 44px;
+            border-radius: 7px;
+            object-fit: cover;
+            object-position: top center;
+            display: block;
+            flex-shrink: 0;
+            background: var(--primary-light);
+            pointer-events: none;
+        }
+
+        .photo-placeholder {
+            display: grid;
+            place-items: center;
+            color: var(--primary);
+            font-size: 15px;
         }
 
         .employee-info {
             min-width: 0;
+            flex: 1;
         }
 
         .employee-info strong {
             display: block;
-            font-size: 12px;
-            line-height: 1.4;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--primary);
+            line-height: 1.25;
             overflow-wrap: anywhere;
-            color: #263d53;
         }
 
         .employee-info small {
             display: block;
+            margin-top: 2px;
+            font-size: 10px;
+            font-weight: 300;
             color: var(--muted);
-            font-size: 11px;
-            margin-top: 5px;
+        }
+
+        .vinculo-badge {
+            display: inline-block;
+            margin-top: 4px;
+            padding: 1px 6px;
+            border-radius: 5px;
+            background: var(--accent-soft);
+            border: 1px solid rgba(255, 164, 0, 0.5);
+            color: var(--primary-dark);
+            font-size: 9px;
+            font-weight: 500;
+        }
+
+        .children-row {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: row;
+            flex-wrap: nowrap;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 16px;
+            padding-top: 20px;
         }
 
         .empty-search {
             display: none;
-            padding: 35px 15px;
+            padding: 32px 14px;
             text-align: center;
             color: var(--muted);
-            font-size: 14px;
+            font-size: 13px;
+            font-weight: 300;
         }
 
         footer {
-            margin-top: 35px;
-            padding: 25px 15px;
-            background: #102f50;
-            color: #dce7f1;
+            margin-top: 24px;
+            padding: 20px 14px;
+            background: var(--primary-dark);
+            color: #d6e7f4;
+            border-top: 3px solid var(--accent);
             text-align: center;
             font-size: 12px;
-            line-height: 1.8;
+            font-weight: 300;
+            line-height: 1.7;
         }
 
         footer strong {
-            color: white;
-            font-weight: 650;
+            color: var(--white);
+            font-weight: 600;
         }
 
-        @media (max-width: 700px) {
-            header { padding: 23px 20px; }
-            header h1 { font-size: 21px; }
-            main { padding: 0 13px; margin: 20px auto; }
-            .dashboard { grid-template-columns: 1fr; gap: 10px; }
-            .metric { padding: 15px; }
-            .search-panel { padding: 16px; }
-            .search-row { flex-direction: column; }
-            .search-row button { padding: 13px; }
-            .tree-panel { padding: 15px 11px; }
-            .tree-title { align-items: flex-start; flex-direction: column; }
-            .posto-node { margin-left: 5px; padding-left: 12px; }
-            .posto-node > summary { padding: 11px 9px; gap: 8px; }
-            .posto-count { display: none; }
-            .employees { grid-template-columns: 1fr; }
+        @media (max-width: 760px) {
+            .header-badge {
+                display: none;
+            }
+
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+
+            .search-row {
+                flex-direction: column;
+            }
+
+            .search-row button {
+                padding: 11px;
+            }
         }
     </style>
 </head>
@@ -423,20 +661,18 @@
 
 <header>
     <div class="header-content">
-        <div class="brand-icon">⌘</div>
-        <div>
-            <h1>Organograma Institucional</h1>
-            <p>Hospital Evangélico · AEBMG</p>
+        <div class="brand-group">
+            <div class="brand-icon">⌘</div>
+            <div>
+                <h1>Organograma Institucional</h1>
+                <p>Hospital Evangélico · AEBMG</p>
+            </div>
         </div>
+        <div class="header-badge">Estrutura Hierárquica</div>
     </div>
 </header>
 
 <main>
-
-    <div class="section-heading">
-        <h2>Visão geral</h2>
-        <p>Consulte a estrutura organizacional e os colaboradores da instituição.</p>
-    </div>
 
     <section class="dashboard">
         <div class="metric">
@@ -478,14 +714,14 @@
         </div>
 
         <div class="search-hint">
-            A pesquisa localiza colaboradores e cargos em todos os níveis da hierarquia.
+            Arraste a área da árvore com o mouse para navegar ou clique em um posto para abrir e centralizar o foco.
         </div>
     </section>
 
     <section class="tree-panel">
         <div class="tree-title">
             <h2>Estrutura hierárquica</h2>
-            <span>Selecione um cargo para expandir ou recolher sua estrutura.</span>
+            <span>Arraste para mover a visualização · Clique num posto para expandir e focar.</span>
         </div>
 
         <div id="organograma-tree">
@@ -509,12 +745,70 @@
 </footer>
 
 <script>
+    const treeContainer = document.getElementById("organograma-tree");
     const searchInput = document.getElementById("search");
     const clearButton = document.getElementById("clear-search");
     const emptyMessage = document.getElementById("empty-search");
 
+    const branches = Array.from(document.querySelectorAll(".tree-branch"));
     const nodes = Array.from(document.querySelectorAll(".posto-node"));
     const employeeCards = Array.from(document.querySelectorAll(".employee-card"));
+
+    const svgNS = "http://www.w3.org/2000/svg";
+    const linesSvg = document.createElementNS(svgNS, "svg");
+    linesSvg.classList.add("tree-lines-svg");
+    treeContainer.prepend(linesSvg);
+
+    let isPointerDown = false;
+    let hasDragged = false;
+    let startX = 0;
+    let startY = 0;
+    let scrollLeftStart = 0;
+    let scrollTopStart = 0;
+
+    treeContainer.addEventListener("mousedown", (e) => {
+        if (e.button !== 0) return;
+        isPointerDown = true;
+        hasDragged = false;
+        startX = e.clientX;
+        startY = e.clientY;
+        scrollLeftStart = treeContainer.scrollLeft;
+        scrollTopStart = treeContainer.scrollTop;
+        treeContainer.classList.add("is-dragging");
+    });
+
+    window.addEventListener("mousemove", (e) => {
+        if (!isPointerDown) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+
+        if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
+            hasDragged = true;
+        }
+
+        if (hasDragged) {
+            treeContainer.scrollLeft = scrollLeftStart - dx;
+            treeContainer.scrollTop = scrollTopStart - dy;
+        }
+    });
+
+    window.addEventListener("mouseup", () => {
+        if (!isPointerDown) return;
+        isPointerDown = false;
+        treeContainer.classList.remove("is-dragging");
+        if (hasDragged) {
+            setTimeout(() => {
+                hasDragged = false;
+            }, 0);
+        }
+    });
+
+    treeContainer.addEventListener("click", (e) => {
+        if (hasDragged) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+    }, true);
 
     function normalizar(texto) {
         return (texto || "")
@@ -524,41 +818,224 @@
             .trim();
     }
 
+    function priorizarDiretorGeralNoTopo() {
+        const rootBranches = Array.from(treeContainer.querySelectorAll(":scope > .tree-branch"));
+        if (rootBranches.length <= 1) return;
+
+        const diretorGeral = rootBranches.find(branch => {
+            const texto = normalizar(branch.dataset.search);
+            return texto.includes("diretor (a) geral") || texto.includes("diretor geral") || texto.includes("diretora geral");
+        });
+
+        if (diretorGeral && treeContainer.firstElementChild !== diretorGeral) {
+            treeContainer.insertBefore(diretorGeral, linesSvg.nextSibling);
+            const diretorNode = diretorGeral.querySelector(":scope > .posto-node");
+            if (diretorNode) {
+                diretorNode.open = true;
+            }
+        }
+    }
+
+    function relToContainer(rect, containerRect) {
+        return {
+            left: rect.left - containerRect.left + treeContainer.scrollLeft,
+            right: rect.right - containerRect.left + treeContainer.scrollLeft,
+            top: rect.top - containerRect.top + treeContainer.scrollTop,
+            bottom: rect.bottom - containerRect.top + treeContainer.scrollTop,
+            width: rect.width,
+            height: rect.height,
+            centerX: rect.left - containerRect.left + treeContainer.scrollLeft + rect.width / 2,
+            centerY: rect.top - containerRect.top + treeContainer.scrollTop + rect.height / 2
+        };
+    }
+
+    function desenharLinhasArvore() {
+        const width = treeContainer.scrollWidth;
+        const height = treeContainer.scrollHeight;
+        linesSvg.setAttribute("width", width);
+        linesSvg.setAttribute("height", height);
+        linesSvg.style.width = `${width}px`;
+        linesSvg.style.height = `${height}px`;
+        linesSvg.innerHTML = "";
+
+        const containerRect = treeContainer.getBoundingClientRect();
+
+        document.querySelectorAll(".posto-node[open]").forEach(detailsEl => {
+            const branchEl = detailsEl.closest(".tree-branch");
+            if (!branchEl || branchEl.style.display === "none") return;
+
+            const parentCard = detailsEl.querySelector(":scope > .posto-card");
+            if (!parentCard) return;
+
+            const pRect = relToContainer(parentCard.getBoundingClientRect(), containerRect);
+            const startXPos = pRect.centerX;
+            const startYPos = pRect.bottom;
+
+            const teamCards = Array.from(detailsEl.querySelectorAll(":scope > .posto-content > .team-list > .employee-card"))
+                .filter(c => c.style.display !== "none");
+
+            const childBranches = Array.from(detailsEl.querySelectorAll(":scope > .posto-content > .children-row > .tree-branch"))
+                .filter(b => b.style.display !== "none");
+
+            let currentSpineY = startYPos;
+
+            if (teamCards.length > 0) {
+                const lastTeamRect = relToContainer(teamCards[teamCards.length - 1].getBoundingClientRect(), containerRect);
+                const endSpineY = childBranches.length > 0 ? lastTeamRect.bottom + 10 : lastTeamRect.centerY;
+
+                const spinePath = document.createElementNS(svgNS, "path");
+                spinePath.setAttribute("d", `M ${startXPos} ${startYPos} L ${startXPos} ${endSpineY}`);
+                linesSvg.appendChild(spinePath);
+
+                teamCards.forEach(card => {
+                    const cRect = relToContainer(card.getBoundingClientRect(), containerRect);
+                    const linkPath = document.createElementNS(svgNS, "path");
+                    linkPath.setAttribute("d", `M ${startXPos} ${cRect.centerY} L ${cRect.left} ${cRect.centerY}`);
+                    linesSvg.appendChild(linkPath);
+                });
+
+                currentSpineY = endSpineY;
+            }
+
+            if (childBranches.length > 0) {
+                const childTargets = childBranches
+                    .map(b => {
+                        const cCard = b.querySelector(":scope > .posto-node > .posto-card");
+                        return cCard ? relToContainer(cCard.getBoundingClientRect(), containerRect) : null;
+                    })
+                    .filter(Boolean);
+
+                if (childTargets.length > 0) {
+                    const busY = currentSpineY + 12;
+
+                    const downPath = document.createElementNS(svgNS, "path");
+                    downPath.setAttribute("d", `M ${startXPos} ${currentSpineY} L ${startXPos} ${busY}`);
+                    linesSvg.appendChild(downPath);
+
+                    if (childTargets.length > 1) {
+                        const minX = childTargets[0].centerX;
+                        const maxX = childTargets[childTargets.length - 1].centerX;
+                        const busPath = document.createElementNS(svgNS, "path");
+                        busPath.setAttribute("d", `M ${minX} ${busY} L ${maxX} ${busY}`);
+                        linesSvg.appendChild(busPath);
+                    }
+
+                    childTargets.forEach(target => {
+                        const dropPath = document.createElementNS(svgNS, "path");
+                        dropPath.setAttribute("d", `M ${target.centerX} ${busY} L ${target.centerX} ${target.top}`);
+                        linesSvg.appendChild(dropPath);
+                    });
+                }
+            }
+        });
+    }
+
+    function centralizarElemento(elemento, suave = true) {
+        if (!elemento) return;
+        const containerRect = treeContainer.getBoundingClientRect();
+        const elRect = elemento.getBoundingClientRect();
+
+        const elCenterXInScroll =
+            (elRect.left - containerRect.left) + treeContainer.scrollLeft + (elRect.width / 2);
+        const elTopInScroll =
+            (elRect.top - containerRect.top) + treeContainer.scrollTop - 28;
+
+        const targetScrollLeft = Math.max(0, elCenterXInScroll - (treeContainer.clientWidth / 2));
+        const targetScrollTop = Math.max(0, elTopInScroll);
+
+        treeContainer.scrollTo({
+            left: targetScrollLeft,
+            top: targetScrollTop,
+            behavior: suave ? "smooth" : "auto"
+        });
+    }
+
+    function centralizarNoTopo(suave = false) {
+        const primeiroCard = treeContainer.querySelector(".posto-card--root, .posto-card");
+        centralizarElemento(primeiroCard, suave);
+    }
+
+    function agendarDesenhoLinhas() {
+        requestAnimationFrame(() => requestAnimationFrame(desenharLinhasArvore));
+    }
+
+    treeContainer.addEventListener("toggle", (e) => {
+        agendarDesenhoLinhas();
+        const detailsEl = e.target;
+        if (detailsEl && detailsEl.matches && detailsEl.matches(".posto-node") && detailsEl.open) {
+            const card = detailsEl.querySelector(":scope > .posto-card");
+            requestAnimationFrame(() => requestAnimationFrame(() => centralizarElemento(card, true)));
+        }
+    }, true);
+
+    window.addEventListener("resize", agendarDesenhoLinhas);
+
+    function expandirAncestrais(elemento) {
+        let atual = elemento.parentElement;
+        while (atual) {
+            if (atual.matches && atual.matches(".tree-branch")) {
+                atual.style.display = "";
+                const detalhes = atual.querySelector(":scope > .posto-node");
+                if (detalhes) {
+                    detalhes.open = true;
+                }
+            }
+            atual = atual.parentElement;
+        }
+    }
+
     function pesquisar() {
         const termo = normalizar(searchInput.value);
 
-        let postosEncontrados = 0;
-        let colaboradoresEncontrados = 0;
+        if (!termo) {
+            employeeCards.forEach(card => {
+                card.style.display = "flex";
+            });
+            branches.forEach(branch => {
+                branch.style.display = "";
+            });
+            nodes.forEach(node => {
+                node.open = node.dataset.level === "1";
+            });
+            emptyMessage.style.display = "none";
+            agendarDesenhoLinhas();
+            requestAnimationFrame(() => requestAnimationFrame(() => centralizarNoTopo(true)));
+            return;
+        }
+
+        let encontrados = 0;
 
         employeeCards.forEach(card => {
-            const texto = normalizar(card.dataset.search);
-            const encontrado = !termo || texto.includes(termo);
-
-            card.style.display = encontrado ? "flex" : "none";
-
-            if (termo && encontrado) {
-                colaboradoresEncontrados++;
+            const match = normalizar(card.dataset.search).includes(termo);
+            card.style.display = match ? "flex" : "none";
+            if (match) {
+                encontrados++;
+                expandirAncestrais(card);
             }
         });
 
-        nodes.forEach(node => {
-            const texto = normalizar(node.dataset.search);
-            const encontrado = !termo || texto.includes(termo);
+        branches.forEach(branch => {
+            const node = branch.querySelector(":scope > .posto-node");
+            const match = normalizar(branch.dataset.search).includes(termo);
+            const temColaboradorVisivel = Array.from(branch.querySelectorAll(".employee-card"))
+                .some(c => c.style.display !== "none");
+            const temSubRamoVisivel = Array.from(branch.querySelectorAll(".tree-branch"))
+                .some(b => b !== branch && b.style.display !== "none");
 
-            node.style.display = encontrado ? "" : "none";
+            const visivel = match || temColaboradorVisivel || temSubRamoVisivel;
+            branch.style.display = visivel ? "" : "none";
 
-            if (termo && encontrado) {
-                postosEncontrados++;
+            if (match) {
+                encontrados++;
+                if (node) node.open = true;
+                expandirAncestrais(branch);
+            } else if ((temColaboradorVisivel || temSubRamoVisivel) && node) {
                 node.open = true;
             }
-
-            if (!termo) {
-                node.open = node.dataset.level === "1";
-            }
         });
 
-        emptyMessage.style.display =
-            termo && postosEncontrados === 0 ? "block" : "none";
+        emptyMessage.style.display = encontrados === 0 ? "block" : "none";
+        agendarDesenhoLinhas();
     }
 
     searchInput.addEventListener("input", pesquisar);
@@ -568,6 +1045,10 @@
         pesquisar();
         searchInput.focus();
     });
+
+    priorizarDiretorGeralNoTopo();
+    agendarDesenhoLinhas();
+    requestAnimationFrame(() => requestAnimationFrame(() => centralizarNoTopo(false)));
 </script>
 
 </body>
