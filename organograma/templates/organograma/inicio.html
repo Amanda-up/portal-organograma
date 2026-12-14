@@ -45,7 +45,7 @@
         header {
             background: linear-gradient(120deg, var(--primary-dark), var(--primary) 65%, var(--primary-mid));
             color: var(--white);
-            padding: 20px 24px;
+            padding: 18px 24px;
             border-bottom: 4px solid var(--accent);
             box-shadow: 0 4px 16px rgba(0, 46, 77, 0.16);
         }
@@ -65,18 +65,25 @@
             gap: 14px;
         }
 
-        .brand-icon {
-            width: 46px;
-            height: 46px;
-            border-radius: 12px;
-            background: rgba(255, 164, 0, 0.16);
-            border: 1.5px solid rgba(255, 164, 0, 0.65);
-            color: var(--accent);
-            display: grid;
-            place-items: center;
-            font-size: 22px;
-            font-weight: 600;
+        .brand-logo-box {
+            height: 48px;
+            padding: 5px 10px;
+            border-radius: 10px;
+            background: var(--white);
+            border: 1.5px solid rgba(255, 164, 0, 0.75);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
+            display: flex;
+            align-items: center;
+            justify-content: center;
             flex-shrink: 0;
+        }
+
+        .brand-logo-box img {
+            height: 100%;
+            width: auto;
+            max-width: 170px;
+            object-fit: contain;
+            display: block;
         }
 
         header h1 {
@@ -108,61 +115,6 @@
             width: 100%;
             margin: 16px auto 28px;
             padding: 0 14px;
-        }
-
-        .dashboard {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 12px;
-            margin-bottom: 14px;
-        }
-
-        .metric {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            padding: 13px 16px;
-            background: var(--white);
-            border: 1px solid var(--border);
-            border-left: 4px solid var(--primary);
-            border-radius: 12px;
-            box-shadow: var(--soft-shadow);
-        }
-
-        .metric:nth-child(2) {
-            border-left-color: var(--accent);
-        }
-
-        .metric-icon {
-            width: 40px;
-            height: 40px;
-            border-radius: 10px;
-            background: var(--primary-light);
-            color: var(--primary);
-            display: grid;
-            place-items: center;
-            font-size: 18px;
-            font-weight: 600;
-            flex-shrink: 0;
-        }
-
-        .metric:nth-child(2) .metric-icon {
-            background: var(--accent-soft);
-            color: var(--primary-dark);
-        }
-
-        .metric strong {
-            display: block;
-            font-size: 22px;
-            font-weight: 600;
-            color: var(--primary);
-            line-height: 1.15;
-        }
-
-        .metric span {
-            font-size: 12px;
-            font-weight: 500;
-            color: var(--muted);
         }
 
         .search-panel, .tree-panel {
@@ -266,7 +218,7 @@
         #organograma-tree {
             position: relative;
             overflow: auto;
-            max-height: 76vh;
+            max-height: 78vh;
             padding: 28px 24px 28px;
             cursor: grab;
             user-select: none;
@@ -353,7 +305,6 @@
             box-shadow: 0 8px 24px rgba(0, 72, 118, 0.12);
         }
 
-        /* Avatares: único ou grupo lado a lado para todos os ocupantes do posto */
         .posto-avatars-group {
             position: absolute;
             top: -19px;
@@ -642,8 +593,9 @@
                 display: none;
             }
 
-            .dashboard {
-                grid-template-columns: 1fr;
+            .brand-logo-box {
+                height: 40px;
+                max-width: 120px;
             }
 
             .search-row {
@@ -662,7 +614,12 @@
 <header>
     <div class="header-content">
         <div class="brand-group">
-            <div class="brand-icon">⌘</div>
+            <div class="brand-logo-box">
+                <img
+                    src="https://he.org.br/wp-content/uploads/2024/09/LG_HE_C_H.png"
+                    alt="Logo Hospital Evangélico"
+                >
+            </div>
             <div>
                 <h1>Organograma Institucional</h1>
                 <p>Hospital Evangélico · AEBMG</p>
@@ -673,32 +630,6 @@
 </header>
 
 <main>
-
-    <section class="dashboard">
-        <div class="metric">
-            <div class="metric-icon">▦</div>
-            <div>
-                <strong>{{ total_postos }}</strong>
-                <span>Postos organizacionais</span>
-            </div>
-        </div>
-
-        <div class="metric">
-            <div class="metric-icon">♙</div>
-            <div>
-                <strong>{{ total_colaboradores }}</strong>
-                <span>Colaboradores vinculados</span>
-            </div>
-        </div>
-
-        <div class="metric">
-            <div class="metric-icon">▧</div>
-            <div>
-                <strong>{{ total_fotos }}</strong>
-                <span>Fotografias disponíveis</span>
-            </div>
-        </div>
-    </section>
 
     <section class="search-panel">
         <label for="search">Pesquisar na estrutura organizacional</label>
@@ -829,11 +760,13 @@
 
         if (diretorGeral && treeContainer.firstElementChild !== diretorGeral) {
             treeContainer.insertBefore(diretorGeral, linesSvg.nextSibling);
-            const diretorNode = diretorGeral.querySelector(":scope > .posto-node");
-            if (diretorNode) {
-                diretorNode.open = true;
-            }
         }
+    }
+
+    function recolherTodosOsCards() {
+        nodes.forEach(node => {
+            node.open = false;
+        });
     }
 
     function relToContainer(rect, containerRect) {
@@ -984,6 +917,25 @@
         }
     }
 
+    function exibirDescendentes(branch) {
+        const node = branch.querySelector(":scope > .posto-node");
+        if (node) {
+            node.open = true;
+        }
+
+        branch.querySelectorAll(".employee-card").forEach(card => {
+            card.style.display = "flex";
+        });
+
+        branch.querySelectorAll(".tree-branch").forEach(subBranch => {
+            subBranch.style.display = "";
+            const subNode = subBranch.querySelector(":scope > .posto-node");
+            if (subNode) {
+                subNode.open = false;
+            }
+        });
+    }
+
     function pesquisar() {
         const termo = normalizar(searchInput.value);
 
@@ -994,9 +946,7 @@
             branches.forEach(branch => {
                 branch.style.display = "";
             });
-            nodes.forEach(node => {
-                node.open = node.dataset.level === "1";
-            });
+            recolherTodosOsCards();
             emptyMessage.style.display = "none";
             agendarDesenhoLinhas();
             requestAnimationFrame(() => requestAnimationFrame(() => centralizarNoTopo(true)));
@@ -1004,6 +954,7 @@
         }
 
         let encontrados = 0;
+        let primeiroResultadoCard = null;
 
         employeeCards.forEach(card => {
             const match = normalizar(card.dataset.search).includes(termo);
@@ -1011,6 +962,12 @@
             if (match) {
                 encontrados++;
                 expandirAncestrais(card);
+                if (!primeiroResultadoCard) {
+                    const parentBranch = card.closest(".tree-branch");
+                    primeiroResultadoCard = parentBranch
+                        ? parentBranch.querySelector(":scope > .posto-node > .posto-card")
+                        : card;
+                }
             }
         });
 
@@ -1027,8 +984,12 @@
 
             if (match) {
                 encontrados++;
-                if (node) node.open = true;
+                branch.style.display = "";
                 expandirAncestrais(branch);
+                exibirDescendentes(branch);
+                if (!primeiroResultadoCard && node) {
+                    primeiroResultadoCard = node.querySelector(":scope > .posto-card");
+                }
             } else if ((temColaboradorVisivel || temSubRamoVisivel) && node) {
                 node.open = true;
             }
@@ -1036,6 +997,10 @@
 
         emptyMessage.style.display = encontrados === 0 ? "block" : "none";
         agendarDesenhoLinhas();
+
+        if (primeiroResultadoCard) {
+            requestAnimationFrame(() => requestAnimationFrame(() => centralizarElemento(primeiroResultadoCard, true)));
+        }
     }
 
     searchInput.addEventListener("input", pesquisar);
@@ -1047,6 +1012,7 @@
     });
 
     priorizarDiretorGeralNoTopo();
+    recolherTodosOsCards();
     agendarDesenhoLinhas();
     requestAnimationFrame(() => requestAnimationFrame(() => centralizarNoTopo(false)));
 </script>

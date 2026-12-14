@@ -8,7 +8,6 @@
         class="posto-node"
         data-level="{{ node.posto.idepos }}"
         data-search="{{ node.search_text|default:node.posto.descricao }}"
-        {% if node.posto.idepos == 1 %}open{% endif %}
     >
         <summary class="posto-card {% if node.posto.idepos == 1 %}posto-card--root{% endif %}">
             <div class="posto-avatars-group {% if node.colaboradores|length > 1 %}is-multiple{% endif %}">
