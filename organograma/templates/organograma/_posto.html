@@ -36,9 +36,6 @@
                 </span>
                 {% with titulo=node.posto.descricao|default:node.posto.postra %}
                     <strong class="posto-title">{{ titulo }}</strong>
-                    {% if node.posto.pospos %}
-                        <small class="posto-subtitle">Posição: {{ node.posto.pospos }} · Posto: {{ node.posto.postra }}</small>
-                    {% endif %}
                 {% endwith %}
             </div>
 
@@ -73,7 +70,6 @@
 
                             <div class="employee-info">
                                 <strong>{{ colaborador.nome }}</strong>
-                                <small>Matrícula: {{ colaborador.numcad }}</small>
                                 <span class="vinculo-badge">
                                     {% if colaborador.get_tipcol_display %}
                                         {{ colaborador.get_tipcol_display }}
