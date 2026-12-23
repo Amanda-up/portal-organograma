@@ -53,7 +53,14 @@ def _url_foto_local(colaborador: Colaborador) -> str:
 def inicio(request):
     postos = list(Posto.objects.filter(codthp=1, estpos=3, revhie=1).order_by("pospos"))
     colaboradores = list(
-        Colaborador.objects.filter(numemp=1, tipcol__in=[1, 2])
+        Colaborador.objects.filter(
+            numemp=1,
+            tipcol__in=[1, 2],
+            posto__codthp=1,
+            posto__estpos=3,
+            posto__revhie=1,
+        )
+        .exclude(situacao=7)
         .select_related("posto")
         .order_by("nome")
     )
