@@ -1,9 +1,11 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Organograma Institucional | AEBMG</title>
+    <link rel="stylesheet" href="{% static 'temas.css' %}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -630,7 +632,7 @@
     </style>
 </head>
 
-<body>
+<body data-theme="auto">
 
 <header>
     <div class="header-content">
@@ -645,6 +647,14 @@
                 <h1>Organograma Institucional</h1>
                 <p>Hospital Evangélico · AEBMG</p>
             </div>
+        </div>
+        <div class="theme-control">
+            <label for="theme-select">Tema</label>
+            <select id="theme-select" aria-label="Selecionar tema">
+                <option value="light">Claro</option>
+                <option value="dark">Escuro</option>
+                <option value="auto">Automático</option>
+            </select>
         </div>
         <div class="header-badge">Estrutura Hierárquica</div>
     </div>
@@ -988,59 +998,123 @@
 
     let searchTimer = null;
 
-    function pesquisar() {
-        const termo = normalizar(searchInput.value);
+    
+function pesquisar() {
+    const termo = normalizar(searchInput.value);
 
-        if (!termo) {
-            cardMeta.forEach(({ card }) => { card.style.display = "flex"; });
-            branchMeta.forEach(({ branch }) => { branch.style.display = ""; });
-            recolherTodosOsCards();
-            emptyMessage.style.display = "none";
-            agendarDesenhoLinhas();
-            requestAnimationFrame(() => requestAnimationFrame(() => centralizarNoTopo(true)));
-            return;
-        }
-
-        let encontrados = 0;
-        let primeiroResultadoCard = null;
-        const ramosComMatch = new Set();
-
-        cardMeta.forEach(({ card, text, parentBranch }) => {
-            const match = text.includes(termo);
-            card.style.display = match ? "flex" : "none";
-            if (match) {
-                encontrados++;
-                expandirAncestrais(card);
-                if (parentBranch) ramosComMatch.add(parentBranch);
-                if (!primeiroResultadoCard && parentBranch) {
-                    primeiroResultadoCard = parentBranch.querySelector(":scope > .posto-node > .posto-card");
-                }
-            }
+    if (!termo) {
+        cardMeta.forEach(({ card }) => {
+            card.style.display = "flex";
         });
 
-        branchMeta.forEach(({ branch, node, card, text }) => {
-            const match = text.includes(termo);
-            const temMatchDireto = ramosComMatch.has(branch);
-            const visivel = match || temMatchDireto;
-
-            branch.style.display = visivel ? "" : "none";
-            if (match) {
-                encontrados++;
-                expandirAncestrais(branch);
-                exibirDescendentes(branch);
-                if (!primeiroResultadoCard) primeiroResultadoCard = card;
-            } else if (temMatchDireto && node) {
-                node.open = true;
-            }
+        branchMeta.forEach(({ branch }) => {
+            branch.style.display = "";
         });
 
-        emptyMessage.style.display = encontrados === 0 ? "block" : "none";
+        recolherTodosOsCards();
+        emptyMessage.style.display = "none";
         agendarDesenhoLinhas();
 
-        if (primeiroResultadoCard) {
-            requestAnimationFrame(() => requestAnimationFrame(() => centralizarElemento(primeiroResultadoCard, true)));
+        requestAnimationFrame(() =>
+            requestAnimationFrame(() => centralizarNoTopo(true))
+        );
+        return;
+    }
+
+    let encontrados = 0;
+    let primeiroResultadoCard = null;
+
+    // Guarda os postos encontrados, seus superiores
+    // e os descendentes quando a pesquisa for por cargo.
+    const ramosVisiveis = new Set();
+
+    function adicionarRamoEAncestrais(branch) {
+        let atual = branch;
+
+        while (atual && atual.classList.contains("tree-branch")) {
+            ramosVisiveis.add(atual);
+            atual = atual.parentElement.closest(".tree-branch");
         }
     }
+
+    // Primeiro: pesquisa nos colaboradores.
+    cardMeta.forEach(({ text, parentBranch }) => {
+        const match = text.includes(termo);
+
+        if (match) {
+            encontrados++;
+
+            if (parentBranch) {
+                adicionarRamoEAncestrais(parentBranch);
+
+                if (!primeiroResultadoCard) {
+                    primeiroResultadoCard = parentBranch.querySelector(
+                        ":scope > .posto-node > .posto-card"
+                    );
+                }
+            }
+        }
+    });
+
+    // Segundo: pesquisa nos cargos e postos.
+    branchMeta.forEach(({ branch, node, card, text }) => {
+        const match = text.includes(termo);
+
+        if (match) {
+            encontrados++;
+
+            adicionarRamoEAncestrais(branch);
+
+            if (!primeiroResultadoCard) {
+                primeiroResultadoCard = card;
+            }
+
+            // Preserva os descendentes do posto pesquisado.
+            exibirDescendentes(branch);
+
+            branch.querySelectorAll(".tree-branch").forEach(subBranch => {
+                ramosVisiveis.add(subBranch);
+            });
+        }
+    });
+
+    // Terceiro: exibe os postos da cadeia hierárquica.
+    branchMeta.forEach(({ branch, node }) => {
+        const visivel = ramosVisiveis.has(branch);
+
+        branch.style.display = visivel ? "" : "none";
+
+        if (visivel && node) {
+            node.open = true;
+        }
+    });
+
+    // Quarto: exibe os colaboradores dos postos visíveis.
+    // Assim, os gestores da cadeia também aparecem.
+    cardMeta.forEach(({ card, text, parentBranch }) => {
+        const pertenceCadeia =
+            parentBranch && ramosVisiveis.has(parentBranch);
+
+        const correspondePesquisa = text.includes(termo);
+
+        card.style.display =
+            (pertenceCadeia || correspondePesquisa) ? "flex" : "none";
+    });
+
+    emptyMessage.style.display =
+        encontrados === 0 ? "block" : "none";
+
+    agendarDesenhoLinhas();
+
+    if (primeiroResultadoCard) {
+        requestAnimationFrame(() =>
+            requestAnimationFrame(() =>
+                centralizarElemento(primeiroResultadoCard, true)
+            )
+        );
+    }
+}
+
 
     searchInput.addEventListener("input", () => {
         clearTimeout(searchTimer);
@@ -1061,5 +1135,6 @@
 })();
 </script>
 
+    <script src="{% static 'temas.js' %}"></script>
 </body>
 </html>

@@ -4,8 +4,17 @@
         <summary class="posto-card {% if node.posto.superior_id is None %}posto-card--root{% endif %}">
             <div class="posto-avatars-group {% if colabs|length > 1 %}is-multiple{% endif %}">
                 {% for colab in colabs|slice:":2" %}
-                    <span class="posto-avatar" title="{{ colab.nome }}">
-                        {{ colab.iniciais }}
+                    <span class="posto-avatar {% if colab.foto_render_url %}has-photo{% endif %}"
+                          title="{{ colab.nome }}">
+                        {% if colab.foto_render_url %}
+                            <img src="{{ colab.foto_render_url }}"
+                                 alt="Fotografia de {{ colab.nome }}"
+                                 loading="lazy"
+                                 decoding="async"
+                                 onerror="this.parentElement.textContent='{{ colab.iniciais|escapejs }}';">
+                        {% else %}
+                            {{ colab.iniciais }}
+                        {% endif %}
                     </span>
                 {% empty %}
                     <span class="posto-avatar" aria-hidden="true">•</span>
