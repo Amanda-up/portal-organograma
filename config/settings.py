@@ -27,12 +27,15 @@ if not SECRET_KEY:
     raise ValueError("DJANGO_SECRET_KEY não configurada no ambiente.")
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.getenv('DJANGO_DEBUG', 'True').lower() in ('1', 'true', 'yes')
 
 ALLOWED_HOSTS = [
-    '192.168.0.86',
-    'localhost',
-    '127.0.0.1',
+    host.strip()
+    for host in os.getenv(
+        'DJANGO_ALLOWED_HOSTS',
+        '192.168.0.86,localhost,127.0.0.1',
+    ).split(',')
+    if host.strip()
 ]
 
 
@@ -93,6 +96,19 @@ DATABASES = {
 }
 
 
+# Cache (compartilhado entre workers via arquivo por padrão)
+CACHE_DIR = Path(os.getenv('DJANGO_CACHE_DIR', '/tmp/organograma_cache'))
+CACHE_DIR.mkdir(parents=True, exist_ok=True)
+
+CACHES = {
+    'default': {
+        'BACKEND': 'django.core.cache.backends.filebased.FileBasedCache',
+        'LOCATION': str(CACHE_DIR),
+        'TIMEOUT': int(os.getenv('SENIOR_PLATFORM_CACHE_TTL', '600')),
+    }
+}
+
+
 # Password validation
 # https://docs.djangoproject.com/en/5.2/ref/settings/#auth-password-validators
 
@@ -132,7 +148,17 @@ MEDIA_ROOT = BASE_DIR / 'media'
 STATIC_URL = 'static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
-# Default primary key field type
-# https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
-
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+
+# Senior X Platform (fotos / fallback do organograma)
+SENIOR_PLATFORM_TOKEN_URL = os.getenv('SENIOR_PLATFORM_TOKEN_URL', '').strip()
+SENIOR_PLATFORM_USERS_URL = os.getenv('SENIOR_PLATFORM_USERS_URL', '').strip()
+SENIOR_PLATFORM_USERNAME = os.getenv('SENIOR_PLATFORM_USERNAME', '').strip()
+SENIOR_PLATFORM_PASSWORD = os.getenv('SENIOR_PLATFORM_PASSWORD', '').strip()
+SENIOR_PLATFORM_TENANT = os.getenv('SENIOR_PLATFORM_TENANT', '').strip()
+SENIOR_PLATFORM_CLIENT_ID = os.getenv('SENIOR_PLATFORM_CLIENT_ID', '').strip()
+SENIOR_PLATFORM_CLIENT_SECRET = os.getenv('SENIOR_PLATFORM_CLIENT_SECRET', '').strip()
+SENIOR_PLATFORM_TOKEN = os.getenv('SENIOR_PLATFORM_TOKEN', '').strip()
+SENIOR_PLATFORM_TIMEOUT = int(os.getenv('SENIOR_PLATFORM_TIMEOUT', '10'))
+SENIOR_PLATFORM_CACHE_TTL = int(os.getenv('SENIOR_PLATFORM_CACHE_TTL', '600'))

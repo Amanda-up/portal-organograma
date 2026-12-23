@@ -49,6 +49,22 @@
             border-bottom: 4px solid var(--accent);
             box-shadow: 0 4px 16px rgba(0, 46, 77, 0.16);
         }
+        .posto-card {
+            padding-top: 30px;
+        }
+
+        .posto-avatars-group {
+            flex-wrap: nowrap;
+            gap: 3px;
+        }
+
+        .posto-avatar--more {
+            background: var(--primary);
+            color: var(--white);
+            border-color: var(--accent);
+            font-weight: 700;
+            font-size: 9.5px;
+        }
 
         .header-content {
             max-width: 100%;
@@ -336,7 +352,8 @@
             color: var(--primary);
             display: grid;
             place-items: center;
-            font-size: 15px;
+            font-size: 13px;
+            font-weight: 600;
             overflow: hidden;
             flex-shrink: 0;
         }
@@ -346,7 +363,7 @@
             height: 26px;
             border-width: 1.5px;
             box-shadow: none;
-            font-size: 11px;
+            font-size: 10px;
         }
 
         .posto-avatar.has-photo {
@@ -493,7 +510,7 @@
             border-left-color: var(--accent);
         }
 
-        .employee-photo, .photo-placeholder {
+        .employee-photo, .photo-placeholder, .employee-photo--initials {
             width: 38px;
             height: 44px;
             min-width: 38px;
@@ -509,11 +526,15 @@
             pointer-events: none;
         }
 
-        .photo-placeholder {
-            display: grid;
-            place-items: center;
-            color: var(--primary);
-            font-size: 15px;
+        .photo-placeholder, .employee-photo--initials {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #e6f0f7;
+            color: #004876;
+            font-size: 12px;
+            font-weight: 700;
+            user-select: none;
         }
 
         .employee-info {
@@ -676,6 +697,7 @@
 </footer>
 
 <script>
+(() => {
     const treeContainer = document.getElementById("organograma-tree");
     const searchInput = document.getElementById("search");
     const clearButton = document.getElementById("clear-search");
@@ -684,6 +706,17 @@
     const branches = Array.from(document.querySelectorAll(".tree-branch"));
     const nodes = Array.from(document.querySelectorAll(".posto-node"));
     const employeeCards = Array.from(document.querySelectorAll(".employee-card"));
+
+    // Remove fotos que falharem no carregamento sem cair na logo do hospital
+    treeContainer.querySelectorAll("img.employee-photo, .posto-avatar img").forEach((img) => {
+        img.setAttribute("loading", "lazy");
+        img.setAttribute("decoding", "async");
+        img.addEventListener("error", () => {
+            const wrapper = img.closest(".posto-avatar");
+            if (wrapper) wrapper.classList.remove("has-photo");
+            img.remove();
+        }, { once: true });
+    });
 
     const svgNS = "http://www.w3.org/2000/svg";
     const linesSvg = document.createElementNS(svgNS, "svg");
@@ -888,8 +921,12 @@
         centralizarElemento(primeiroCard, suave);
     }
 
+    let linesRaf = null;
     function agendarDesenhoLinhas() {
-        requestAnimationFrame(() => requestAnimationFrame(desenharLinhasArvore));
+        if (linesRaf) cancelAnimationFrame(linesRaf);
+        linesRaf = requestAnimationFrame(() => {
+            linesRaf = requestAnimationFrame(desenharLinhasArvore);
+        });
     }
 
     treeContainer.addEventListener("toggle", (e) => {
@@ -936,16 +973,27 @@
         });
     }
 
+    const cardMeta = employeeCards.map(card => ({
+        card,
+        text: normalizar(card.dataset.search || card.textContent),
+        parentBranch: card.closest(".tree-branch")
+    }));
+
+    const branchMeta = branches.map(branch => ({
+        branch,
+        node: branch.querySelector(":scope > .posto-node"),
+        card: branch.querySelector(":scope > .posto-node > .posto-card"),
+        text: normalizar(branch.dataset.search)
+    }));
+
+    let searchTimer = null;
+
     function pesquisar() {
         const termo = normalizar(searchInput.value);
 
         if (!termo) {
-            employeeCards.forEach(card => {
-                card.style.display = "flex";
-            });
-            branches.forEach(branch => {
-                branch.style.display = "";
-            });
+            cardMeta.forEach(({ card }) => { card.style.display = "flex"; });
+            branchMeta.forEach(({ branch }) => { branch.style.display = ""; });
             recolherTodosOsCards();
             emptyMessage.style.display = "none";
             agendarDesenhoLinhas();
@@ -955,42 +1003,33 @@
 
         let encontrados = 0;
         let primeiroResultadoCard = null;
+        const ramosComMatch = new Set();
 
-        employeeCards.forEach(card => {
-            const match = normalizar(card.dataset.search).includes(termo);
+        cardMeta.forEach(({ card, text, parentBranch }) => {
+            const match = text.includes(termo);
             card.style.display = match ? "flex" : "none";
             if (match) {
                 encontrados++;
                 expandirAncestrais(card);
-                if (!primeiroResultadoCard) {
-                    const parentBranch = card.closest(".tree-branch");
-                    primeiroResultadoCard = parentBranch
-                        ? parentBranch.querySelector(":scope > .posto-node > .posto-card")
-                        : card;
+                if (parentBranch) ramosComMatch.add(parentBranch);
+                if (!primeiroResultadoCard && parentBranch) {
+                    primeiroResultadoCard = parentBranch.querySelector(":scope > .posto-node > .posto-card");
                 }
             }
         });
 
-        branches.forEach(branch => {
-            const node = branch.querySelector(":scope > .posto-node");
-            const match = normalizar(branch.dataset.search).includes(termo);
-            const temColaboradorVisivel = Array.from(branch.querySelectorAll(".employee-card"))
-                .some(c => c.style.display !== "none");
-            const temSubRamoVisivel = Array.from(branch.querySelectorAll(".tree-branch"))
-                .some(b => b !== branch && b.style.display !== "none");
+        branchMeta.forEach(({ branch, node, card, text }) => {
+            const match = text.includes(termo);
+            const temMatchDireto = ramosComMatch.has(branch);
+            const visivel = match || temMatchDireto;
 
-            const visivel = match || temColaboradorVisivel || temSubRamoVisivel;
             branch.style.display = visivel ? "" : "none";
-
             if (match) {
                 encontrados++;
-                branch.style.display = "";
                 expandirAncestrais(branch);
                 exibirDescendentes(branch);
-                if (!primeiroResultadoCard && node) {
-                    primeiroResultadoCard = node.querySelector(":scope > .posto-card");
-                }
-            } else if ((temColaboradorVisivel || temSubRamoVisivel) && node) {
+                if (!primeiroResultadoCard) primeiroResultadoCard = card;
+            } else if (temMatchDireto && node) {
                 node.open = true;
             }
         });
@@ -1003,9 +1042,13 @@
         }
     }
 
-    searchInput.addEventListener("input", pesquisar);
+    searchInput.addEventListener("input", () => {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(pesquisar, 250);
+    });
 
     clearButton.addEventListener("click", () => {
+        clearTimeout(searchTimer);
         searchInput.value = "";
         pesquisar();
         searchInput.focus();
@@ -1015,6 +1058,7 @@
     recolherTodosOsCards();
     agendarDesenhoLinhas();
     requestAnimationFrame(() => requestAnimationFrame(() => centralizarNoTopo(false)));
+})();
 </script>
 
 </body>

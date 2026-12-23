@@ -1,4 +1,4 @@
-
+from django.conf import settings
 from django.db import models
 
 
@@ -13,7 +13,7 @@ class Posto(models.Model):
     )
 
     postra = models.CharField(
-         max_length=24,
+        max_length=24,
         verbose_name='Código do posto Senior'
     )
 
@@ -34,6 +34,7 @@ class Posto(models.Model):
         blank=True,
         default=''
     )
+
     superior = models.ForeignKey(
         'self',
         on_delete=models.SET_NULL,
@@ -84,6 +85,13 @@ class Colaborador(models.Model):
     )
     numcad = models.IntegerField(verbose_name='Matrícula')
 
+    codusu = models.IntegerField(
+        null=True,
+        blank=True,
+        db_index=True,
+        verbose_name='Código de usuário Senior (r034usu)'
+    )
+
     nome = models.CharField(
         max_length=200,
         verbose_name='Nome do colaborador'
@@ -109,6 +117,18 @@ class Colaborador(models.Model):
         blank=True,
         default='',
         verbose_name='Caminho da fotografia'
+    )
+
+    foto_plataforma = models.TextField(
+        blank=True,
+        default='',
+        verbose_name='URL temporária da fotografia na plataforma'
+    )
+
+    foto_plataforma_expira_em = models.DateTimeField(
+        null=True,
+        blank=True,
+        verbose_name='Expiração da URL da plataforma'
     )
 
     sincronizado_em = models.DateTimeField(
@@ -139,8 +159,41 @@ class Colaborador(models.Model):
         return dict(self.TIPO_COLABORADOR).get(self.tipcol, 'Não informado')
 
     @property
+    def foto_banco_url(self):
+        foto_db = (self.foto or '').strip()
+        if not foto_db:
+            return ''
+        if foto_db.startswith(('http://', 'https://', '/')):
+            return foto_db
+        media_url = (settings.MEDIA_URL or '/media/').rstrip('/')
+        return f'{media_url}/{foto_db.lstrip("/")}'
+
+    @property
+    def foto_plataforma_valida(self):
+        url = (
+            getattr(self, '_foto_plataforma_runtime', '')
+            or self.foto_plataforma
+            or ''
+        ).strip()
+        if not url:
+            return ''
+
+        from django.utils import timezone
+        exp = getattr(self, '_foto_plataforma_expira_runtime', None) or self.foto_plataforma_expira_em
+        if exp is not None and exp <= timezone.now():
+            return ''
+        return url
+
+    @property
     def foto_url(self):
-        if self.foto:
-            from django.conf import settings
-            return f'{settings.MEDIA_URL}{self.foto}'
-        return ''
+        if self.foto_banco_url:
+            return self.foto_banco_url
+        return self.foto_plataforma_valida
+
+    @property
+    def foto_origem(self):
+        if self.foto_banco_url:
+            return 'banco'
+        if self.foto_plataforma_valida:
+            return 'plataforma'
+        return 'sem_foto'
