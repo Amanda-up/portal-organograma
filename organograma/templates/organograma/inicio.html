@@ -51,6 +51,66 @@
             border-bottom: 4px solid var(--accent);
             box-shadow: 0 4px 16px rgba(0, 46, 77, 0.16);
         }
+
+        /* Seletor de tema no cabeçalho */
+        .theme-control {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin-left: auto;
+            flex-shrink: 0;
+        }
+
+        .theme-control label {
+            margin: 0;
+            color: #eaf3fa;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .theme-control select {
+            min-width: 135px;
+            padding: 9px 32px 9px 12px;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 9px;
+            outline: none;
+            background-color: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+            font-family: "Rubik", sans-serif;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .theme-control select:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            border-color: var(--accent);
+        }
+
+        .theme-control select:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(255, 164, 0, 0.2);
+        }
+
+        .theme-control select option {
+            background: #004876;
+            color: #ffffff;
+        }
+
+        @media (max-width: 760px) {
+            .header-content {
+                flex-wrap: wrap;
+            }
+
+        .theme-control {
+            margin-left: auto;
+        }
+
+        .theme-control select {
+            min-width: 120px;
+        }
+    }
         .posto-card {
             padding-top: 30px;
         }
@@ -607,8 +667,8 @@
         }
 
         footer strong {
-            color: var(--white);
-            font-weight: 600;
+        color: #ffffff;
+        font-weight: 600;
         }
 
         @media (max-width: 760px) {
@@ -656,7 +716,6 @@
                 <option value="auto">Automático</option>
             </select>
         </div>
-        <div class="header-badge">Estrutura Hierárquica</div>
     </div>
 </header>
 
