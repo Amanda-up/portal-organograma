@@ -1,0 +1,107 @@
+/* Paleta base clara; usa as cores institucionais existentes no template. */
+body[data-theme="dark"] {
+    color-scheme: dark;
+    --primary: #8fc5e8;
+    --primary-dark: #0b2232;
+    --primary-mid: #174766;
+    --primary-light: #1b3b50;
+    --accent: #ffb52e;
+    --accent-hover: #ffc45a;
+    --accent-soft: #493818;
+    --line: #527b98;
+    --bg-top: #102536;
+    --bg-bottom: #0b1924;
+    --border: #2c485b;
+    --text: #e8f0f5;
+    --muted: #a9bbc8;
+    --white: #172b3a;
+    --card-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
+    --soft-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+}
+
+@media (prefers-color-scheme: dark) {
+    body[data-theme="auto"] {
+        color-scheme: dark;
+        --primary: #8fc5e8;
+        --primary-dark: #0b2232;
+        --primary-mid: #174766;
+        --primary-light: #1b3b50;
+        --accent: #ffb52e;
+        --accent-hover: #ffc45a;
+        --accent-soft: #493818;
+        --line: #527b98;
+        --bg-top: #102536;
+        --bg-bottom: #0b1924;
+        --border: #2c485b;
+        --text: #e8f0f5;
+        --muted: #a9bbc8;
+        --white: #172b3a;
+        --card-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
+        --soft-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+    }
+}
+
+body[data-theme="light"], body[data-theme="dark"], body[data-theme="auto"] {
+    transition: background-color .2s ease, color .2s ease;
+}
+
+body[data-theme="dark"] .posto-card--root,
+body[data-theme="dark"] .search-row input,
+body[data-theme="dark"] .photo-placeholder,
+body[data-theme="dark"] .employee-photo--initials {
+    background: var(--white);
+    color: var(--text);
+}
+
+@media (prefers-color-scheme: dark) {
+    body[data-theme="auto"] .posto-card--root,
+    body[data-theme="auto"] .search-row input,
+    body[data-theme="auto"] .photo-placeholder,
+    body[data-theme="auto"] .employee-photo--initials {
+        background: var(--white);
+        color: var(--text);
+    }
+}
+
+body[data-theme="dark"] .posto-card--root {
+    background: linear-gradient(180deg, var(--white), var(--primary-dark));
+    border-color: var(--line);
+}
+
+@media (prefers-color-scheme: dark) {
+    body[data-theme="auto"] .posto-card--root {
+        background: linear-gradient(180deg, var(--white), var(--primary-dark));
+        border-color: var(--line);
+    }
+}
+
+.theme-control {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #eef6fc;
+    font: 500 12px "Rubik", "Segoe UI", Arial, sans-serif;
+    white-space: nowrap;
+}
+
+.theme-control select {
+    min-height: 34px;
+    padding: 6px 28px 6px 10px;
+    border: 1px solid rgba(255, 255, 255, .35);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, .12);
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+}
+
+.theme-control option {
+    color: #162938;
+    background: #fff;
+}
+
+@media (max-width: 760px) {
+    .theme-control {
+        margin-left: auto;
+    }
+}

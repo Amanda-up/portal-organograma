@@ -4,23 +4,12 @@
         <summary class="posto-card {% if node.posto.superior_id is None %}posto-card--root{% endif %}">
             <div class="posto-avatars-group {% if colabs|length > 1 %}is-multiple{% endif %}">
                 {% for colab in colabs|slice:":2" %}
-                    <span class="posto-avatar {% if colab.foto_render_url %}has-photo{% endif %}" title="{{ colab.nome }}">
-                        {% if colab.foto_render_url %}
-                            <img
-                                src="{{ colab.foto_render_url }}"
-                                alt="{{ colab.nome }}"
-                                loading="lazy"
-                                decoding="async"
-                                onerror="const p=this.parentElement; this.remove(); if(p){ p.classList.remove('has-photo'); p.textContent='{{ colab.iniciais|escapejs }}'; }"
-                            >
-                        {% else %}
-                            {{ colab.iniciais }}
-                        {% endif %}
+                    <span class="posto-avatar" title="{{ colab.nome }}">
+                        {{ colab.iniciais }}
                     </span>
                 {% empty %}
                     <span class="posto-avatar" aria-hidden="true">•</span>
                 {% endfor %}
-
                 {% if colabs|length > 2 %}
                     <span class="posto-avatar posto-avatar--more" title="+{{ colabs|length|add:'-2' }} colaboradores">
                         +{{ colabs|length|add:"-2" }}
@@ -28,12 +17,11 @@
                 {% endif %}
             </div>
 
-            <span class="posto-tag">Nível {{ node.posto.nivel|default:"-" }}</span>
+            <span class="posto-tag">Nível {{ node.posto.idepos|default:"-" }}</span>
             <span class="posto-title">{{ node.posto.descricao }}</span>
             {% if node.posto.descricao_completa %}
                 <span class="posto-subtitle">{{ node.posto.descricao_completa }}</span>
             {% endif %}
-
             <span class="posto-meta">
                 <span>{{ colabs|length }} colab. · {{ node.filhos|length }} sub.</span>
                 <span class="posto-chevron">▾</span>
@@ -45,30 +33,18 @@
             {% if colabs %}
                 <div class="team-list">
                     {% for colab in colabs %}
-                        <div
-                            class="employee-card"
-                            data-search="{{ colab.nome }} {{ colab.numcad }} {{ node.posto.descricao }} {{ node.posto.pospos }}"
-                        >
+                        <div class="employee-card" data-search="{{ colab.nome }} {{ colab.numcad }} {{ node.posto.descricao }} {{ node.posto.pospos }}">
                             {% if colab.foto_render_url %}
-                                <img
-                                    class="employee-photo"
-                                    src="{{ colab.foto_render_url }}"
-                                    alt="{{ colab.nome }}"
-                                    loading="lazy"
-                                    decoding="async"
-                                    onerror="const d=document.createElement('div'); d.className='employee-photo employee-photo--initials'; d.textContent='{{ colab.iniciais|escapejs }}'; this.replaceWith(d);"
-                                >
+                                <img class="employee-photo" src="{{ colab.foto_render_url }}" alt="Fotografia de {{ colab.nome }}" loading="lazy" decoding="async"
+                                     onerror="const d=document.createElement('div'); d.className='employee-photo employee-photo--initials'; d.textContent='{{ colab.iniciais|escapejs }}'; this.replaceWith(d);">
                             {% else %}
-                                <div class="employee-photo employee-photo--initials" aria-hidden="true">
-                                    {{ colab.iniciais }}
-                                </div>
+                                <div class="employee-photo employee-photo--initials" aria-hidden="true">{{ colab.iniciais }}</div>
                             {% endif %}
-
                             <div class="employee-info">
                                 <strong>{{ colab.nome }}</strong>
                                 <small>Mat. {{ colab.numcad }}</small>
-                                {% if colab.vinculo %}
-                                    <span class="vinculo-badge">{{ colab.vinculo }}</span>
+                                {% if colab.tipo_vinculo %}
+                                    <span class="vinculo-badge">{{ colab.tipo_vinculo }}</span>
                                 {% endif %}
                             </div>
                         </div>
